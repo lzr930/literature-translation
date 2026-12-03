@@ -23,35 +23,35 @@
         "path": "SKILL.md",
         "type": "data",
         "format": "txt",
-        "checksum_sha256": "2df73de7d021392452037620dc572ba0e22fc8c8121b49fec5043d0171bdf3a8"
+        "checksum_sha256": "d7b1035c5f6f5ddcbd393f5fe968dd63884dc1b4b30cd9c86c6a9849d12a762a"
       },
       {
         "id": "skill-package",
         "path": "skills/SKILL.md",
         "type": "data",
         "format": "txt",
-        "checksum_sha256": "2df73de7d021392452037620dc572ba0e22fc8c8121b49fec5043d0171bdf3a8"
+        "checksum_sha256": "d7b1035c5f6f5ddcbd393f5fe968dd63884dc1b4b30cd9c86c6a9849d12a762a"
       },
       {
         "id": "validation-log",
         "path": "results/run.log",
         "type": "log",
         "format": "txt",
-        "checksum_sha256": "2fbf09362fa88c5222a9420bf1cfa195f02c4d61e8d9be486a503bb123cc8ed8"
+        "checksum_sha256": "34724e008202ddeb1f8ff73c9b9c075d83b480a19d5dc1bea1470800a2b176d3"
       },
       {
         "id": "format-report",
         "path": "results/format-check.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "68fdd13c77d79dd1d0d327c01ebf3e4e603ba055dc992fc2c98512931c0f08a7"
+        "checksum_sha256": "b5d7b4109df743e1287d77c410ee03ac10967abc1b2fbbb68e2f1c098f306d9b"
       },
       {
         "id": "skill-manifest",
         "path": "results/skill_manifest.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "69fc9d2a96498720690f665b4999ec8eb59b6a7840cc60c45b7c55d1772b223a"
+        "checksum_sha256": "c60b1418b42f22a811ae1f8939c356f01249759a7d56582ff0353b390aa2abd5"
       },
       {
         "id": "arm-validation",

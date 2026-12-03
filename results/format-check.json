@@ -38,8 +38,8 @@
     {
       "check": "install-package-size",
       "dir": "skills/",
-      "files": 35,
-      "total_bytes": 196746,
+      "files": 36,
+      "total_bytes": 198297,
       "largest": {
         "path": "examples/demo-case/output/result.json",
         "bytes": 30360

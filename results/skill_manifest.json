@@ -23,7 +23,7 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 9303
+      "bytes": 10796
     },
     {
       "path": "TRACE.md",
@@ -174,12 +174,16 @@
       "bytes": 2178
     },
     {
+      "path": "skills/GITHUB_URL.txt",
+      "bytes": 58
+    },
+    {
       "path": "skills/README.md",
       "bytes": 9757
     },
     {
       "path": "skills/SKILL.md",
-      "bytes": 9303
+      "bytes": 10796
     },
     {
       "path": "skills/assets/glossary-seed.json",
@@ -315,7 +319,7 @@
     },
     {
       "path": "src/build_install.py",
-      "bytes": 2554
+      "bytes": 2572
     },
     {
       "path": "src/format_check.py",
@@ -351,13 +355,13 @@
     }
   ],
   "counts": {
-    "files": 86,
+    "files": 87,
     "references": 7,
     "scripts": 9,
     "tests": 4,
-    "install_files": 35,
-    "install_bytes": 196746,
-    "bytes": 467444
+    "install_files": 36,
+    "install_bytes": 198297,
+    "bytes": 470506
   },
   "validation": {
     "command": "python3 src/reproduce.py",

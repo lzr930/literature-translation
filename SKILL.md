@@ -21,9 +21,30 @@ description: Translate research papers and academic material into paragraph-alig
 
 如果用户只要"大概讲讲这篇讲了什么"，不要触发本 Skill —— 那是阅读任务，不是翻译任务。
 
+## 评测环境入口：`/input` → `/app/work` → `/app/output`
+
+无人值守运行时，材料与落盘位置是固定契约，不要自带案例、不要预制答案：
+
+| 位置 | 用途 |
+|---|---|
+| `/input/case.json`、`/input/task.md` | 实际输入。`case.json` 里的 `case_id` 与材料路径是真值来源，标签不能代替内容 |
+| `/app/work` | 中间产物：切块、术语表、占位符、逐批 JSONL、审计报告 |
+| `/app/output` | 交付物：`result.json`、`bilingual.md`、`alignment.tsv`、`glossary.json`、`qa-report.json` |
+
+```bash
+# 1) 先读 case.json，拿到 case_id 与材料真实路径（材料可能是 PDF，没有预抽取文本层）
+python scripts/intake.py --input /input/<材料文件> --out /app/work --case-id <case_id>
+# 2) 之后每步把 --out 指向 /app/work，最后一步 --out 指向 /app/output
+```
+
+- `case_id` 一律取输入里的值；输入没有就取材料文件名，不要自造。
+- 材料读不出文字（扫描件、图片公式、加密 PDF）：`intake.py` 报 `failed` 并写明原因，不猜内容；此时 `result.json` 的 `status` 记 `partial`/`failed`。
+- 预算 64 次模型请求 / 900 秒 / 单次 16384 tokens：先落盘能交付的部分，再逐批补全，不要等全译完才写文件。
+- 没有可用模型时，保留切块、占位符、审计与 `missing` 标记，`status` 记 `partial`，并在 `uncertainty` 里列出未译段号。
+
 ## 七个步骤
 
-所有命令在 Skill 根目录执行，输出统一落在 `work/` 与 `output/`。纯标准库，无需安装依赖。
+所有命令在 Skill 根目录执行，输出统一落在 `work/` 与 `output/`（评测环境里用 `/app/work`、`/app/output`）。纯标准库，无需安装依赖。
 
 ### 1. 切块 — `scripts/intake.py`
 

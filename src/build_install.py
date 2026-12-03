@@ -20,7 +20,7 @@ INSTALL = os.path.join(ROOT, "skills")
 # Everything the Skill needs at run time, and nothing else: no dist/, no schemas/,
 # no trace/, no build scripts. Keeping this list explicit is the point — a reviewer
 # can see exactly what gets installed.
-INCLUDE_FILES = ["SKILL.md", "README.md", "CHANGELOG.md"]
+INCLUDE_FILES = ["SKILL.md", "README.md", "CHANGELOG.md", "GITHUB_URL.txt"]
 INCLUDE_DIRS = ["references", "scripts", "assets", "examples", "tests"]
 SKIP = {"__pycache__", ".pytest_cache"}
 SKIP_SUFFIX = (".pyc", ".pyo")
