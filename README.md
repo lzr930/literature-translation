@@ -8,7 +8,7 @@
 2. **术语表**从原文抽取并区分 `locked` / `proposed`，`locked` 的译名会被写成断言，不通过就报错。
 3. **占位符**替换引用、图表指向、数量单位、行内公式、DOI/URL —— 模型看不到这些字符，也就改不动。
 4. **回填**后逐段核对占位符是否原样回来，并比对数字多重集、引用、图表编号、表格形状。
-5. **组装**成 `result.json` + `bilingual.md` + `alignment.tsv`，每段都能指回原文。
+5. **组装**成 `result.json` + `bilingual.md` + `alignment.csv`，每段都能指回原文。
 
 ## 1. 目录结构
 
@@ -38,7 +38,7 @@ scripts/
   render_prompt.py                # 按批渲染翻译 prompt（带 locked 术语与衔接上下文）
   apply_translation.py            # 模型 JSONL → 回填占位符 → applied.json
   audit.py                        # 确定性审计，硬错误 exit 1
-  assemble.py                     # 产出 result.json / bilingual.md / alignment.tsv
+  assemble.py                     # 产出 result.json / bilingual.md / alignment.csv
   selfcheck.py                    # 57 项回归
 
 assets/
@@ -48,7 +48,7 @@ assets/
 
 examples/demo-case/
   input/case.md                   # 最小输入示例（TiO2 薄膜摘要 + 结果段）
-  output/                         # 示例输出：result.json / bilingual.md / alignment.tsv
+  output/                         # 示例输出：result.json / bilingual.md / alignment.csv
                                   #          glossary.json / qa-report.json / prompt 批次
 tests/
   fixtures/case-a.md              # 摘要型案例（含引用、图表指向、数量单位）
@@ -125,7 +125,7 @@ python3 scripts/assemble.py --source work/source.json --applied work/applied.jso
 | 长文 | 漏段、并段不易发现 | 段号 `P001…` + `COVERAGE` / `ORDER` 硬错误 |
 | 表格 | 行列被合并 | `TABLE_SHAPE` 比对行列数 |
 | 缺译 | 用原文冒充译文 | 标 `missing`，状态降级 `partial`，不伪装成功 |
-| 可复核 | 只有一段连续译文 | `alignment.tsv` 段级映射 + 每段保护项计数 |
+| 可复核 | 只有一段连续译文 | `alignment.csv` 段级映射 + 每段保护项计数 |
 
 差异不是靠自述，而是靠 `scripts/audit.py` 的失败断言和 `scripts/selfcheck.py` 的负例证明：把译文改坏（改数字、丢占位符、换术语变体、漏段、删表格行），审计必须报对应的错误码。
 
@@ -146,13 +146,23 @@ python3 scripts/assemble.py --source work/source.json --applied work/applied.jso
 
 ## 6. 打包限制
 
-`skills/` 是提交给评测的安装副本，只放文本资源（`.md .txt .json .jsonl .py .yaml`）。
-`.tsv` / `.csv` 会被资源校验器判为 `unsupported Skill resource`，因此示例的 `alignment.tsv`
-不进安装副本；它在运行时写入 `/app/output/`，与静态资源分开保留。
+`skills/` 是提交给评测的安装副本，只放评测接收的类型：`.md .json .py .yaml .txt .csv`。
+
+平台预检的实测结论（平台自己返回的 `execLog`）：
+
+| 类型 | 结果 |
+|---|---|
+| `.json` `.md` `.py` `.yaml` `.txt` `.csv` | 通过 |
+| `.jsonl` | `unsupported Skill resource`，退回重交 |
+| `.tsv` | 同上 |
+
+结构性原因：`--outputs` 目录会被整体拷成包内 `outputs/` 与 `results/` 两份，同一文件被检查两次，
+所以一个违规文件报两条、整次 `execStatus=failed`（不扣次数，但该 attempt 记 0 分）。
+因此本包不产出任何 `.jsonl`：段级映射是 `alignment.csv`，译文答案以 JSON 数组承载。
 
 ## 7. 维护信息
 
-- 版本：`1.0.0`，改动见 `CHANGELOG.md`。
+- 版本：`1.0.1`，改动见 `CHANGELOG.md`。
 - 术语表：改 `assets/glossary-seed.json` 增补学科词条，不要改 `id` 编号规则；案例内的临时术语改 `work/glossary.json`。
 - 保护规则：改 `assets/protected-patterns.json`。新增单位/符号时同步 `scripts/translib.py` 里 `number_unit` 的字符类，两处不一致会导致保护与审计口径不同。
 - 段号约定：`P%03d` 按**可翻译块**顺序编号，代码块与公式块不占号。改切块规则会让旧的对齐文件失效，需重跑第 1 步。

@@ -5,7 +5,7 @@
         --glossary work/glossary.json --qa work/qa-report.json --out output
 
 Writes result.json (the machine contract), bilingual.md (human review),
-alignment.tsv (paragraph-level mapping) and glossary.json (the locked decision
+alignment.csv (paragraph-level mapping) and glossary.json (the locked decision
 record). Nothing here calls a model: the same inputs give the same bytes.
 """
 
@@ -165,13 +165,16 @@ def main() -> int:
     with open(os.path.join(args.out, "bilingual.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines).rstrip() + "\n")
 
-    with open(os.path.join(args.out, "alignment.tsv"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("segment_id\ttype\tstatus\tsource\ttarget\n")
+    # CSV, not TSV: the platform precheck rejects .tsv as an unsupported Skill
+    # resource, while .csv passes. One row per segment, quoted by the csv module so
+    # tabs, commas and newlines survive inside a cell.
+    import csv as _csv
+    with open(os.path.join(args.out, "alignment.csv"), "w", encoding="utf-8", newline="") as fh:
+        writer = _csv.writer(fh)
+        writer.writerow(["segment_id", "type", "status", "source", "target"])
         for seg, block in zip(applied["segments"], src_blocks):
-            clean = lambda s: (s or "").replace("\t", " ").replace("\n", "\\n")
-            fh.write("%s\t%s\t%s\t%s\t%s\n" % (
-                seg["segment_id"], block["type"], seg["status"],
-                clean(block["text"]), clean(seg["target"])))
+            writer.writerow([seg["segment_id"], block["type"], seg["status"],
+                             block["text"], seg["target"]])
 
     print("ASSEMBLE: %s — %d segments, %d chars → %s"
           % (status, len(segments), result["stats"]["target_chars"], args.out))

@@ -3,7 +3,7 @@
 
     python scripts/intake.py --input case.md --out work --case-id case-01
 
-Writes work/source.json, work/segments.jsonl and work/intake-report.json.
+Writes work/source.json, work/segments.json and work/intake-report.json.
 Refuses to guess: a PDF without an extractable text layer is reported as a
 failure with a reason, never silently treated as empty text.
 """
@@ -122,7 +122,7 @@ def main() -> int:
             "chars": len(block["text"]),
             "sha256": block["source_sha256"],
         })
-    T.write_jsonl(os.path.join(args.out, "segments.jsonl"), segments)
+    T.write_rows(os.path.join(args.out, "segments.json"), segments)
 
     counts = {}
     for block in blocks:

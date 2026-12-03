@@ -3,7 +3,7 @@
     {
       "target": "skill-package",
       "metric": "exact_match",
-      "actual_value": "35 files / 196402 B, SKILL.md at bundle root and at skills/SKILL.md, no symlinks",
+      "actual_value": "36 files / 200663 B, SKILL.md at bundle root and at skills/SKILL.md, no symlinks, no .jsonl/.tsv in the install copy",
       "reference_value": "<=50 text files, single file <=500KB, total <=2MB, SKILL.md at root",
       "score": 1.0,
       "tolerance": 0,

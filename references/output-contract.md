@@ -48,9 +48,9 @@ missing > 0 或 qa.passed == false    → partial
 `note:` UNCERTAIN: …
 ```
 
-段号是锚点，第三方可按 `P003` 回到 `alignment.tsv` 或原文定位。`preserved` 行让审阅者一眼看到这段有多少个不可翻译项被保住。
+段号是锚点，第三方可按 `P003` 回到 `alignment.csv` 或原文定位。`preserved` 行让审阅者一眼看到这段有多少个不可翻译项被保住。
 
-## alignment.tsv
+## alignment.csv
 
 ```
 segment_id	type	status	source	target

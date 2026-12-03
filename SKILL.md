@@ -29,7 +29,7 @@ description: Translate research papers and academic material into paragraph-alig
 |---|---|
 | `/input/case.json`、`/input/task.md` | 实际输入。`case.json` 里的 `case_id` 与材料路径是真值来源，标签不能代替内容 |
 | `/app/work` | 中间产物：切块、术语表、占位符、逐批 JSONL、审计报告 |
-| `/app/output` | 交付物：`result.json`、`bilingual.md`、`alignment.tsv`、`glossary.json`、`qa-report.json` |
+| `/app/output` | 交付物：`result.json`、`bilingual.md`、`alignment.csv`、`glossary.json`、`qa-report.json` |
 
 ```bash
 # 1) 先读 case.json，拿到 case_id 与材料真实路径（材料可能是 PDF，没有预抽取文本层）
@@ -137,7 +137,7 @@ python scripts/assemble.py --source work/source.json --applied work/applied.json
 
 - `output/result.json` —— 机器契约：`case_id`、`status`（success/partial/failed）、逐段原文/译文、术语表、QA、不确定项、修改记录。
 - `output/bilingual.md` —— 人读的双语对照，每段带 `P00x` 编号与保护项统计。
-- `output/alignment.tsv` —— 段落级映射，方便 CAT 工具或表格复核。
+- `output/alignment.csv` —— 段落级映射，方便 CAT 工具或表格复核。
 - `output/glossary.json`、`output/qa-report.json` —— 决策与审计留痕。
 
 ## 输出契约（result.json）
@@ -202,4 +202,4 @@ python scripts/selfcheck.py
 - 中文译名以 `glossary.json` 为准；词表没覆盖的领域术语由译者判断并记入 `notes`。
 - 扫描件、加密 PDF、图片公式需要外部 OCR/解析器，本 Skill 不内置模型。
 
-版本 1.0.0。改动见 `CHANGELOG.md`。
+版本 1.0.1。改动见 `CHANGELOG.md`。

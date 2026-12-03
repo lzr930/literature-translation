@@ -23,35 +23,35 @@
         "path": "SKILL.md",
         "type": "data",
         "format": "txt",
-        "checksum_sha256": "d7b1035c5f6f5ddcbd393f5fe968dd63884dc1b4b30cd9c86c6a9849d12a762a"
+        "checksum_sha256": "c29e824ded2339860b33868e1e783d12171b5793c94fd3ff00afb7978eee76f2"
       },
       {
         "id": "skill-package",
         "path": "skills/SKILL.md",
         "type": "data",
         "format": "txt",
-        "checksum_sha256": "d7b1035c5f6f5ddcbd393f5fe968dd63884dc1b4b30cd9c86c6a9849d12a762a"
+        "checksum_sha256": "c29e824ded2339860b33868e1e783d12171b5793c94fd3ff00afb7978eee76f2"
       },
       {
         "id": "validation-log",
         "path": "results/run.log",
         "type": "log",
         "format": "txt",
-        "checksum_sha256": "839172f290e404b47bb0ac03aa228f5b550473db0856d802780697594769fa7a"
+        "checksum_sha256": "65fe9a4b43e193a77ad999d8e23b1801031feee613104fcec81ad63c0f0182da"
       },
       {
         "id": "format-report",
         "path": "results/format-check.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "cffc31af485ee560ce739dde12ab9acd2074ba08f417e610a5a33f6d106f43ad"
+        "checksum_sha256": "8b609ea074b4e2c4ef8028d68937b784ad944a9a634a654a2d5a8eca5ef9cb4f"
       },
       {
         "id": "skill-manifest",
         "path": "results/skill_manifest.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "4501b1f9baba5f1c7a7b5f51a991fb36f76dd7f2d6d660653f92f5070fa4b2e3"
+        "checksum_sha256": "a3b92c78b01d21eed3832f5daae11477efec4be832a3d0f4468c516f5c6872a2"
       },
       {
         "id": "arm-validation",
@@ -65,14 +65,14 @@
         "path": "examples/demo-case/output/result.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "add3fa5fd62ab01794c5784c36f8eda5b6780f9d4898159ab64579c91ffedcb4"
+        "checksum_sha256": "08b849161db06e322a0a079613dbd2e706607d58f14998715c7da6e8c277e521"
       },
       {
         "id": "demo-bilingual",
         "path": "examples/demo-case/output/bilingual.md",
         "type": "data",
         "format": "txt",
-        "checksum_sha256": "801e3e854421d82354a15b02aba69075a20ef84a9ded5afe2fd6678a8a588237"
+        "checksum_sha256": "7a644488df5b05c2942f2a0fdeaf771ec0bede4a60d25274b76bacf3591edda4"
       }
     ]
   },

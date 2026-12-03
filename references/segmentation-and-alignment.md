@@ -41,4 +41,4 @@ PDF 抽出的文本常带页眉、页脚、断行。`intake.py` 不做版式还�
 
 ## 对齐产物
 
-`alignment.tsv` 五列：`segment_id / type / status / source / target`。制表符与换行在字段内被转义为空格与 `\n`，保证一行一段。第三方工具可直接按 `segment_id` 回查原文。
+`alignment.csv` 五列：`segment_id / type / status / source / target`。CSV 由标准库 `csv` 写出，字段内的逗号、制表符与换行按 RFC 4180 加引号，保证一行一段。第三方工具可直接按 `segment_id` 回查原文。

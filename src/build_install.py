@@ -24,10 +24,12 @@ INCLUDE_FILES = ["SKILL.md", "README.md", "CHANGELOG.md", "GITHUB_URL.txt"]
 INCLUDE_DIRS = ["references", "scripts", "assets", "examples", "tests"]
 SKIP = {"__pycache__", ".pytest_cache"}
 SKIP_SUFFIX = (".pyc", ".pyo")
-# The weekly-skill resource validator accepts text resources only: table files such as
-# .tsv/.csv come back as "unsupported Skill resource". Runtime deliverables are written
-# to /app/output independently, so the install copy ships the JSON/JSONL form instead.
-INSTALL_SKIP_SUFFIX = (".tsv", ".csv", ".xlsx", ".xls", ".png", ".jpg", ".pdf")
+# The submission precheck scans every packaged file (twice: outputs/ and results/ are
+# copies of the same tree) and rejects types it cannot render as a Skill resource.
+# Observed from the platform's own rejections: .jsonl and .tsv come back as
+# "unsupported Skill resource"; .md/.json/.py/.yaml/.txt/.csv pass. The pipeline
+# therefore writes JSON arrays and CSV, and never ships a line-delimited file.
+INSTALL_SKIP_SUFFIX = (".jsonl", ".tsv", ".xlsx", ".xls", ".png", ".jpg", ".pdf")
 
 
 def copy_tree(rel_dir):
@@ -72,6 +74,16 @@ def main():
         return 1
     if not os.path.exists(os.path.join(INSTALL, "SKILL.md")):
         print("BUILD FAILED: skills/SKILL.md missing (install would not trigger)")
+        return 1
+
+    banned = []
+    for base, dirs, names in os.walk(INSTALL):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        for name in names:
+            if name.lower().endswith((".jsonl", ".tsv")):
+                banned.append(os.path.relpath(os.path.join(base, name), INSTALL).replace(os.sep, "/"))
+    if banned:
+        print("BUILD FAILED: unsupported resource types in skills/: %s" % ", ".join(sorted(banned)))
         return 1
 
     print("BUILD: skills/ <- %d files" % count)

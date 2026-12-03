@@ -2,7 +2,7 @@
 """Step 5 — merge the returned translations and restore protected spans.
 
     python scripts/apply_translation.py --protected work/protected.json \
-        --translations work/translations.jsonl --out work/applied.json
+        --translations work/translations.json --out work/applied.json
 
 Missing segments stay missing (`status: missing`) instead of being filled with
 the source text, so a gap in the translation can never look like a finished one.
@@ -26,7 +26,7 @@ def main() -> int:
     args = ap.parse_args()
 
     protected = T.read_json(args.protected)
-    submitted = T.read_jsonl(args.translations)
+    submitted = T.read_rows(args.translations)
 
     by_id = {}
     duplicates = []

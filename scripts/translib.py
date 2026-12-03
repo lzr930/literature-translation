@@ -15,7 +15,7 @@ import re
 import unicodedata
 from collections import Counter
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 PLACEHOLDER_RE = re.compile(r"⟦(S\d{2,})⟧")
 
@@ -82,21 +82,44 @@ def read_json(path: str):
         return json.load(fh)
 
 
-def read_jsonl(path: str):
-    rows = []
+def read_rows(path: str):
+    """Read rows from a JSON array, a wrapper object, or a legacy JSONL file.
+
+    Shipped artifacts are JSON arrays: the submission precheck rejects .jsonl as
+    an unsupported Skill resource (the --outputs tree is copied into both
+    outputs/ and results/, so one bad file is reported twice). JSONL stays
+    readable because models and older intermediate files still emit it.
+    """
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                rows.append(json.loads(line))
-    return rows
+        text = fh.read()
+    if not text.strip():
+        return []
+    if text.lstrip()[0] in "[{":
+        try:
+            obj = json.loads(text)
+        except json.JSONDecodeError:
+            obj = None
+        if isinstance(obj, list):
+            return obj
+        if isinstance(obj, dict):
+            for key in ("rows", "translations", "segments", "items", "data"):
+                if isinstance(obj.get(key), list):
+                    return obj[key]
+            return [obj]
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
-def write_jsonl(path: str, rows) -> None:
+def write_rows(path: str, rows) -> None:
+    """Write a JSON array. The only writer format the platform accepts."""
     os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        for row in rows:
-            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        json.dump(list(rows), fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+
+# Backwards-compatible names for callers written against the JSONL API.
+read_jsonl = read_rows
+write_jsonl = write_rows
 
 
 def sha256_text(text: str) -> str:

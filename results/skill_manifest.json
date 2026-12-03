@@ -19,7 +19,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 10083
+      "bytes": 10472
     },
     {
       "path": "SKILL.md",
@@ -35,7 +35,7 @@
     },
     {
       "path": "characterization.json",
-      "bytes": 6932
+      "bytes": 6967
     },
     {
       "path": "requirements.txt",
@@ -62,8 +62,8 @@
       "bytes": 1034
     },
     {
-      "path": "examples/demo-case/output/alignment.tsv",
-      "bytes": 1976
+      "path": "examples/demo-case/output/alignment.csv",
+      "bytes": 1988
     },
     {
       "path": "examples/demo-case/output/bilingual.md",
@@ -90,8 +90,8 @@
       "bytes": 30360
     },
     {
-      "path": "examples/demo-case/output/translations.jsonl",
-      "bytes": 1126
+      "path": "examples/demo-case/output/translations.json",
+      "bytes": 1224
     },
     {
       "path": "references/failure-handling.md",
@@ -111,7 +111,7 @@
     },
     {
       "path": "references/segmentation-and-alignment.md",
-      "bytes": 2746
+      "bytes": 2783
     },
     {
       "path": "references/terminology-governance.md",
@@ -135,11 +135,11 @@
     },
     {
       "path": "scripts/apply_translation.py",
-      "bytes": 3895
+      "bytes": 3893
     },
     {
       "path": "scripts/assemble.py",
-      "bytes": 7372
+      "bytes": 7543
     },
     {
       "path": "scripts/audit.py",
@@ -151,7 +151,7 @@
     },
     {
       "path": "scripts/intake.py",
-      "bytes": 5847
+      "bytes": 5844
     },
     {
       "path": "scripts/protect.py",
@@ -163,11 +163,11 @@
     },
     {
       "path": "scripts/selfcheck.py",
-      "bytes": 17997
+      "bytes": 18145
     },
     {
       "path": "scripts/translib.py",
-      "bytes": 12917
+      "bytes": 13911
     },
     {
       "path": "skills/CHANGELOG.md",
@@ -179,7 +179,7 @@
     },
     {
       "path": "skills/README.md",
-      "bytes": 10083
+      "bytes": 10472
     },
     {
       "path": "skills/SKILL.md",
@@ -200,6 +200,10 @@
     {
       "path": "skills/examples/demo-case/input/case.md",
       "bytes": 1034
+    },
+    {
+      "path": "skills/examples/demo-case/output/alignment.csv",
+      "bytes": 1988
     },
     {
       "path": "skills/examples/demo-case/output/bilingual.md",
@@ -226,8 +230,8 @@
       "bytes": 30360
     },
     {
-      "path": "skills/examples/demo-case/output/translations.jsonl",
-      "bytes": 1126
+      "path": "skills/examples/demo-case/output/translations.json",
+      "bytes": 1224
     },
     {
       "path": "skills/references/failure-handling.md",
@@ -247,7 +251,7 @@
     },
     {
       "path": "skills/references/segmentation-and-alignment.md",
-      "bytes": 2746
+      "bytes": 2783
     },
     {
       "path": "skills/references/terminology-governance.md",
@@ -259,11 +263,11 @@
     },
     {
       "path": "skills/scripts/apply_translation.py",
-      "bytes": 3895
+      "bytes": 3893
     },
     {
       "path": "skills/scripts/assemble.py",
-      "bytes": 7372
+      "bytes": 7543
     },
     {
       "path": "skills/scripts/audit.py",
@@ -275,7 +279,7 @@
     },
     {
       "path": "skills/scripts/intake.py",
-      "bytes": 5847
+      "bytes": 5844
     },
     {
       "path": "skills/scripts/protect.py",
@@ -287,27 +291,27 @@
     },
     {
       "path": "skills/scripts/selfcheck.py",
-      "bytes": 17997
+      "bytes": 18145
     },
     {
       "path": "skills/scripts/translib.py",
-      "bytes": 12917
+      "bytes": 13911
     },
     {
       "path": "skills/tests/fixtures/case-a.md",
       "bytes": 1034
     },
     {
-      "path": "skills/tests/fixtures/case-a.translations.jsonl",
-      "bytes": 1126
+      "path": "skills/tests/fixtures/case-a.translations.json",
+      "bytes": 1224
     },
     {
       "path": "skills/tests/fixtures/case-b.md",
       "bytes": 714
     },
     {
-      "path": "skills/tests/fixtures/case-b.translations.jsonl",
-      "bytes": 850
+      "path": "skills/tests/fixtures/case-b.translations.json",
+      "bytes": 948
     },
     {
       "path": "src/arm_validate.py",
@@ -315,11 +319,11 @@
     },
     {
       "path": "src/build_install.py",
-      "bytes": 2952
+      "bytes": 3540
     },
     {
       "path": "src/format_check.py",
-      "bytes": 12992
+      "bytes": 13830
     },
     {
       "path": "src/package_bundle.py",
@@ -338,26 +342,26 @@
       "bytes": 1034
     },
     {
-      "path": "tests/fixtures/case-a.translations.jsonl",
-      "bytes": 1126
+      "path": "tests/fixtures/case-a.translations.json",
+      "bytes": 1224
     },
     {
       "path": "tests/fixtures/case-b.md",
       "bytes": 714
     },
     {
-      "path": "tests/fixtures/case-b.translations.jsonl",
-      "bytes": 850
+      "path": "tests/fixtures/case-b.translations.json",
+      "bytes": 948
     }
   ],
   "counts": {
-    "files": 86,
+    "files": 87,
     "references": 7,
     "scripts": 9,
     "tests": 4,
-    "install_files": 35,
-    "install_bytes": 196647,
-    "bytes": 469562
+    "install_files": 36,
+    "install_bytes": 200663,
+    "bytes": 477079
   },
   "validation": {
     "command": "python3 src/reproduce.py",

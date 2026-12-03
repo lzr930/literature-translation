@@ -3,13 +3,13 @@
   "checks": [
     {
       "check": "json-parse",
-      "files": 22,
+      "files": 28,
       "ok": true,
       "problems": []
     },
     {
       "check": "jsonl-parse",
-      "rows": 54,
+      "rows": 24,
       "ok": true,
       "problems": []
     },
@@ -38,8 +38,8 @@
     {
       "check": "install-package-size",
       "dir": "skills/",
-      "files": 35,
-      "total_bytes": 196647,
+      "files": 36,
+      "total_bytes": 200663,
       "largest": {
         "path": "examples/demo-case/output/result.json",
         "bytes": 30360
@@ -71,6 +71,11 @@
     },
     {
       "check": "demo-case",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "resource-types",
       "ok": true,
       "problems": []
     }

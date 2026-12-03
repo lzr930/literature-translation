@@ -266,6 +266,24 @@ def check_text_hygiene(checks):
     checks.append({"check": "text-hygiene", "ok": not problems, "problems": problems})
 
 
+# Types the submission precheck rejects ("unsupported Skill resource"). The
+# --outputs tree is copied into both outputs/ and results/, so one bad file is
+# reported twice; keep them out of the install copy entirely.
+BANNED_IN_COPY = (".jsonl", ".tsv")
+
+
+def check_resource_types(checks):
+    problems = []
+    root = os.path.join(ROOT, "skills")
+    for base, dirs, names in os.walk(root):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        for name in sorted(names):
+            if name.lower().endswith(BANNED_IN_COPY):
+                rel = os.path.relpath(os.path.join(base, name), root).replace(os.sep, "/")
+                problems.append("unsupported resource type in install copy: " + rel)
+    checks.append({"check": "resource-types", "ok": not problems, "problems": problems})
+
+
 def check_demo_case(checks):
     problems = []
     base = os.path.join(ROOT, "examples", "demo-case")
@@ -286,7 +304,7 @@ def check_demo_case(checks):
             problems.append("demo source.path is not portable: " + recorded)
         if result.get("status") not in ("success", "partial", "failed"):
             problems.append("demo status not in the three tiers")
-    for name in ("bilingual.md", "alignment.tsv", "glossary.json", "qa-report.json"):
+    for name in ("bilingual.md", "alignment.csv", "glossary.json", "qa-report.json"):
         if not os.path.exists(os.path.join(base, "output", name)):
             problems.append("demo output missing " + name)
     checks.append({"check": "demo-case", "ok": not problems, "problems": problems})
@@ -305,6 +323,7 @@ def main():
     check_trace(checks)
     check_text_hygiene(checks)
     check_demo_case(checks)
+    check_resource_types(checks)
 
     failures = [c for c in checks if not c["ok"]]
     for c in checks:

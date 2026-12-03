@@ -76,7 +76,8 @@ running regression suite ...
     result target has no raw placeholders  ok
     result keeps case_id                   ok
     bilingual.md written                   ok
-    alignment.tsv has header + 5 rows      ok
+    alignment.csv has header + 5 rows      ok
+    alignment.csv keeps five columns       ok
     source_chars is counted                ok
     result path is portable                ok
     changed number is an error             ok
@@ -100,10 +101,10 @@ running regression suite ...
     gb18030 fallback                       ok
     empty input fails honestly             ok
   
-  SELFCHECK: 57 checks, 0 failed
+  SELFCHECK: 58 checks, 0 failed
 regression suite exit code: 0
 running install build ...
-  BUILD: skills/ <- 35 files
+  BUILD: skills/ <- 36 files
 install build exit code: 0
 running format gate ...
   json-parse               ok
@@ -117,6 +118,7 @@ running format gate ...
   trace-format             ok
   text-hygiene             ok
   demo-case                ok
+  resource-types           ok
   FORMAT RESULT: PASS
 format gate exit code: 0
 running arm schema ...
@@ -126,4 +128,4 @@ running arm schema ...
   ARM SCHEMA RESULT: PASS
 arm schema exit code: 0
 RESULT: PASS
-manifest: results/skill_manifest.json (86 files, 469562 bytes; install 35 files, 196647 bytes)
+manifest: results/skill_manifest.json (87 files, 477079 bytes; install 36 files, 200663 bytes)

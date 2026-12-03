@@ -20,7 +20,7 @@ case.md
         │ audit.py
         ├─ qa-report.json
         │ assemble.py
-        └─ output/{result.json,bilingual.md,alignment.tsv,glossary.json,qa-report.json}
+        └─ output/{result.json,bilingual.md,alignment.csv,glossary.json,qa-report.json}
 ```
 
 每一步的产物都是纯 JSON/JSONL，可以单独检查、单独重跑。除了第 4 步，全流程不依赖模型。

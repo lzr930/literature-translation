@@ -10,6 +10,7 @@ translations through the audit to prove the checks actually fire. Prints
 
 from __future__ import annotations
 
+import csv
 import json
 import os
 import shutil
@@ -38,11 +39,11 @@ def run(script, *args):
 
 
 def load_rows(path):
-    return T.read_jsonl(path)
+    return T.read_rows(path)
 
 
 def save_rows(path, rows):
-    T.write_jsonl(path, rows)
+    T.write_rows(path, rows)
     return path
 
 
@@ -80,7 +81,7 @@ def main() -> int:
         source = T.read_json(os.path.join(wa, "source.json"))
         check("case-a has 5 blocks", source["block_count"] == 5, str(source["block_count"]))
         check("case-a language detected as en", source["language"] == "en", source["language"])
-        segs = T.read_jsonl(os.path.join(wa, "segments.jsonl"))
+        segs = T.read_jsonl(os.path.join(wa, "segments.json"))
         check("segments are P001..P005", [s["segment_id"] for s in segs] == ["P%03d" % i for i in range(1, 6)])
         check("every block has a sha256", all(len(b.get("source_sha256", "")) == 64 for b in source["blocks"]))
 
@@ -132,7 +133,7 @@ def main() -> int:
         check("prompt does not leak a finished translation", "退火温度对" not in prompt_text)
 
         # valid translation
-        trans = os.path.join(FIXTURES, "case-a.translations.jsonl")
+        trans = os.path.join(FIXTURES, "case-a.translations.json")
         code, out = run("apply_translation.py", "--protected", os.path.join(wa, "protected.json"),
                         "--translations", trans, "--out", os.path.join(wa, "applied.json"))
         check("apply valid exits 0", code == 0, out[-200:])
@@ -160,8 +161,9 @@ def main() -> int:
               not any("⟦S" in s["target"] for s in result["segments"]))
         check("result keeps case_id", result["case_id"] == "case-a", result["case_id"])
         check("bilingual.md written", os.path.exists(os.path.join(wa, "output", "bilingual.md")))
-        check("alignment.tsv has header + 5 rows",
-              len(open(os.path.join(wa, "output", "alignment.tsv"), encoding="utf-8").read().splitlines()) == 6)
+        align_rows = list(csv.reader(open(os.path.join(wa, "output", "alignment.csv"), encoding="utf-8")))
+        check("alignment.csv has header + 5 rows", len(align_rows) == 6, len(align_rows))
+        check("alignment.csv keeps five columns", all(len(r) == 5 for r in align_rows), [len(r) for r in align_rows])
         check("source_chars is counted", result["stats"]["source_chars"] > 0,
               str(result["stats"]["source_chars"]))
         recorded = result["source"]["path"]
@@ -173,7 +175,7 @@ def main() -> int:
         base_rows = load_rows(trans)
 
         rows = mutate(base_rows, "P003", lambda s: s.replace("⟦S13⟧", "⟦S13⟧0"))
-        path = save_rows(os.path.join(tmp, "bad-number.jsonl"), rows)
+        path = save_rows(os.path.join(tmp, "bad-number.json"), rows)
         run("apply_translation.py", "--protected", os.path.join(wa, "protected.json"),
             "--translations", path, "--out", os.path.join(tmp, "bad-number-applied.json"))
         code, out = run("audit.py", "--source", os.path.join(wa, "source.json"),
@@ -183,7 +185,7 @@ def main() -> int:
         check("changed number is an error", code == 1 and "NUMBERS" in out)
 
         rows = mutate(base_rows, "P003", lambda s: s.replace("比表面积", "比表面"))
-        path = save_rows(os.path.join(tmp, "bad-term.jsonl"), rows)
+        path = save_rows(os.path.join(tmp, "bad-term.json"), rows)
         run("apply_translation.py", "--protected", os.path.join(wa, "protected.json"),
             "--translations", path, "--out", os.path.join(tmp, "bad-term-applied.json"))
         code, out = run("audit.py", "--source", os.path.join(wa, "source.json"),
@@ -193,7 +195,7 @@ def main() -> int:
         check("variant of locked term is an error", code == 1 and "GLOSSARY_LOCKED" in out)
 
         rows = mutate(base_rows, "P003", lambda s: s.replace("⟦S02⟧", ""))
-        path = save_rows(os.path.join(tmp, "bad-ph.jsonl"), rows)
+        path = save_rows(os.path.join(tmp, "bad-ph.json"), rows)
         run("apply_translation.py", "--protected", os.path.join(wa, "protected.json"),
             "--translations", path, "--out", os.path.join(tmp, "bad-ph-applied.json"))
         code, out = run("audit.py", "--source", os.path.join(wa, "source.json"),
@@ -203,7 +205,7 @@ def main() -> int:
         check("dropped placeholder is an error", code == 1 and "PLACEHOLDER" in out)
 
         rows = mutate(base_rows, "P003", lambda s: s + "⟦S99⟧")
-        path = save_rows(os.path.join(tmp, "bad-unknown.jsonl"), rows)
+        path = save_rows(os.path.join(tmp, "bad-unknown.json"), rows)
         run("apply_translation.py", "--protected", os.path.join(wa, "protected.json"),
             "--translations", path, "--out", os.path.join(tmp, "bad-unknown-applied.json"))
         code, out = run("audit.py", "--source", os.path.join(wa, "source.json"),
@@ -213,7 +215,7 @@ def main() -> int:
         check("invented placeholder is an error", code == 1 and "PLACEHOLDER" in out)
 
         rows = [r for r in base_rows if r["id"] != "P005"]
-        path = save_rows(os.path.join(tmp, "bad-missing.jsonl"), rows)
+        path = save_rows(os.path.join(tmp, "bad-missing.json"), rows)
         code, _ = run("apply_translation.py", "--protected", os.path.join(wa, "protected.json"),
                       "--translations", path, "--out", os.path.join(tmp, "bad-missing-applied.json"))
         check("missing segment makes apply exit 1", code == 1)
@@ -224,14 +226,14 @@ def main() -> int:
         check("missing segment is a coverage error", code == 1 and "COVERAGE" in out)
 
         rows = base_rows + [dict(base_rows[0])]
-        path = save_rows(os.path.join(tmp, "dup.jsonl"), rows)
+        path = save_rows(os.path.join(tmp, "dup.json"), rows)
         run("apply_translation.py", "--protected", os.path.join(wa, "protected.json"),
             "--translations", path, "--out", os.path.join(tmp, "dup-applied.json"))
         dup = T.read_json(os.path.join(tmp, "dup-applied.json"))
         check("duplicate id is reported", "P001" in dup["stats"]["duplicates"], str(dup["stats"]["duplicates"]))
 
         rows = mutate(base_rows, "P002", lambda s: "## Abstract")
-        path = save_rows(os.path.join(tmp, "bad-untrans.jsonl"), rows)
+        path = save_rows(os.path.join(tmp, "bad-untrans.json"), rows)
         run("apply_translation.py", "--protected", os.path.join(wa, "protected.json"),
             "--translations", path, "--out", os.path.join(tmp, "bad-untrans-applied.json"))
         code, out = run("audit.py", "--source", os.path.join(wa, "source.json"),
@@ -256,7 +258,7 @@ def main() -> int:
             "--patterns", os.path.join(ROOT, "assets", "protected-patterns.json"),
             "--out", os.path.join(wc, "protected.json"))
         code, out = run("apply_translation.py", "--protected", os.path.join(wc, "protected.json"),
-                        "--translations", os.path.join(FIXTURES, "case-b.translations.jsonl"),
+                        "--translations", os.path.join(FIXTURES, "case-b.translations.json"),
                         "--out", os.path.join(wc, "applied.json"))
         check("case-b applies cleanly", code == 0, out[-200:])
         code, out = run("audit.py", "--source", os.path.join(wc, "source.json"),
@@ -265,9 +267,9 @@ def main() -> int:
                         "--out", os.path.join(wc, "qa-report.json"))
         check("case-b audits clean", code == 0, out[-300:])
 
-        rows = mutate(load_rows(os.path.join(FIXTURES, "case-b.translations.jsonl")),
+        rows = mutate(load_rows(os.path.join(FIXTURES, "case-b.translations.json")),
                       "P005", lambda s: "\n".join(s.split("\n")[:-1]))
-        path = save_rows(os.path.join(tmp, "bad-table.jsonl"), rows)
+        path = save_rows(os.path.join(tmp, "bad-table.json"), rows)
         run("apply_translation.py", "--protected", os.path.join(wc, "protected.json"),
             "--translations", path, "--out", os.path.join(tmp, "bad-table-applied.json"))
         code, out = run("audit.py", "--source", os.path.join(wc, "source.json"),

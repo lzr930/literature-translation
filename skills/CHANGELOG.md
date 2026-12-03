@@ -19,7 +19,7 @@
 
 **可核验**
 - `result.json` 每段带原文、译文、保护项计数、备注，段号与原文块一一对应。
-- `bilingual.md` 与 `alignment.tsv` 是同一份数据的两种视图，可直接指回原文。
+- `bilingual.md` 与 `alignment.csv` 是同一份数据的两种视图，可直接指回原文。
 - 所有中间产物落在 `work/`，同一输入重复运行结果逐字节一致（`sha256` 写进 `source.json`）。
 
 **工程**
