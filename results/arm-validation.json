@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "files": {
+    "arm_manifest.json": {
+      "errors": [],
+      "ok": true
+    },
+    "characterization.json": {
+      "errors": [],
+      "ok": true
+    },
+    "trace/trace.jsonl": {
+      "rows": 22,
+      "errors": [],
+      "ok": true
+    }
+  },
+  "error_count": 0
+}

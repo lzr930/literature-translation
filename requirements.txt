@@ -1,0 +1,9 @@
+# literature-translation runs on the Python standard library only.
+# Nothing needs to be installed for slicing, protection, auditing or assembling.
+#
+# Optional, only when the case material arrives as a PDF with a real text layer:
+#   pypdf>=3.9      (pure python fallback)
+#   poppler-utils   (provides pdftotext, preferred when present)
+#
+# Neither is declared as a hard dependency on purpose: a missing extractor must make
+# intake.py fail loudly instead of silently producing empty translations.

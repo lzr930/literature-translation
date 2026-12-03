@@ -1,0 +1,173 @@
+{
+  "case_id": "demo-01",
+  "pattern_count": 11,
+  "segments": [
+    {
+      "segment_id": "P001",
+      "block_id": "B001",
+      "type": "heading",
+      "masked": "# Effect of Annealing Temperature on the Microstructure of TiO2 Thin Films",
+      "spans": [],
+      "counts": {}
+    },
+    {
+      "segment_id": "P002",
+      "block_id": "B002",
+      "type": "heading",
+      "masked": "## Abstract",
+      "spans": [],
+      "counts": {}
+    },
+    {
+      "segment_id": "P003",
+      "block_id": "B003",
+      "type": "para",
+      "masked": "Titanium dioxide (TiO2) thin films were deposited on fused silica substrates by magnetron sputtering and annealed at ⟦S11⟧–⟦S04⟧ in air ⟦S01⟧. X-ray diffraction (XRD) showed that the anatase-to-rutile phase transition began at ⟦S05⟧, with the rutile fraction increasing from ⟦S06⟧ to ⟦S07⟧ as the temperature rose from ⟦S12⟧ to ⟦S08⟧ (⟦S03⟧). The specific surface area decreased from ⟦S13⟧ to ⟦S09⟧, while the band gap narrowed from ⟦S14⟧ to ⟦S10⟧. These results suggest that annealing temperature is a dominant factor controlling both phase composition and optical response, although the underlying mechanism remains under debate ⟦S02⟧.",
+      "spans": [
+        {
+          "placeholder": "⟦S01⟧",
+          "label": "citation",
+          "text": "[1,2]"
+        },
+        {
+          "placeholder": "⟦S02⟧",
+          "label": "citation",
+          "text": "[3]"
+        },
+        {
+          "placeholder": "⟦S03⟧",
+          "label": "crossref",
+          "text": "Fig. 2a"
+        },
+        {
+          "placeholder": "⟦S04⟧",
+          "label": "quantity",
+          "text": "500 °C"
+        },
+        {
+          "placeholder": "⟦S05⟧",
+          "label": "quantity",
+          "text": "450 °C"
+        },
+        {
+          "placeholder": "⟦S06⟧",
+          "label": "quantity",
+          "text": "8.5%"
+        },
+        {
+          "placeholder": "⟦S07⟧",
+          "label": "quantity",
+          "text": "62.3%"
+        },
+        {
+          "placeholder": "⟦S08⟧",
+          "label": "quantity",
+          "text": "500 °C"
+        },
+        {
+          "placeholder": "⟦S09⟧",
+          "label": "quantity",
+          "text": "21.7 m2/g"
+        },
+        {
+          "placeholder": "⟦S10⟧",
+          "label": "quantity",
+          "text": "3.08 eV"
+        },
+        {
+          "placeholder": "⟦S11⟧",
+          "label": "number",
+          "text": "300"
+        },
+        {
+          "placeholder": "⟦S12⟧",
+          "label": "number",
+          "text": "450"
+        },
+        {
+          "placeholder": "⟦S13⟧",
+          "label": "number",
+          "text": "48.2"
+        },
+        {
+          "placeholder": "⟦S14⟧",
+          "label": "number",
+          "text": "3.24"
+        }
+      ],
+      "counts": {
+        "citation": 2,
+        "crossref": 1,
+        "quantity": 7,
+        "number": 4
+      }
+    },
+    {
+      "segment_id": "P004",
+      "block_id": "B004",
+      "type": "heading",
+      "masked": "## 2. Results",
+      "spans": [],
+      "counts": {}
+    },
+    {
+      "segment_id": "P005",
+      "block_id": "B005",
+      "type": "para",
+      "masked": "The diffraction peak at 2θ = ⟦S19⟧° corresponds to the (⟦S20⟧) plane of anatase. After annealing at ⟦S16⟧, a new peak appeared at ⟦S21⟧°, which is assigned to the (⟦S22⟧) plane of rutile (⟦S15⟧). The volume fraction of rutile, estimated by the Spurr equation, reached ⟦S17⟧ ± ⟦S18⟧.",
+      "spans": [
+        {
+          "placeholder": "⟦S15⟧",
+          "label": "crossref",
+          "text": "Fig. 2b"
+        },
+        {
+          "placeholder": "⟦S16⟧",
+          "label": "quantity",
+          "text": "500 °C"
+        },
+        {
+          "placeholder": "⟦S17⟧",
+          "label": "quantity",
+          "text": "62.3%"
+        },
+        {
+          "placeholder": "⟦S18⟧",
+          "label": "quantity",
+          "text": "2.1%"
+        },
+        {
+          "placeholder": "⟦S19⟧",
+          "label": "number",
+          "text": "25.3"
+        },
+        {
+          "placeholder": "⟦S20⟧",
+          "label": "number",
+          "text": "101"
+        },
+        {
+          "placeholder": "⟦S21⟧",
+          "label": "number",
+          "text": "27.4"
+        },
+        {
+          "placeholder": "⟦S22⟧",
+          "label": "number",
+          "text": "110"
+        }
+      ],
+      "counts": {
+        "crossref": 1,
+        "quantity": 3,
+        "number": 4
+      }
+    }
+  ],
+  "totals": {
+    "citation": 2,
+    "crossref": 2,
+    "quantity": 10,
+    "number": 8
+  }
+}

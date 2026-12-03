@@ -1,0 +1,1202 @@
+{
+  "schema_version": "literature-translation/1.0",
+  "case_id": "demo-01",
+  "skill": {
+    "name": "literature-translation",
+    "version": "1.0.0"
+  },
+  "status": "success",
+  "target_language": "zh",
+  "source": {
+    "path": "examples/demo-case/input/case.md",
+    "sha256": "5f6db23737f8d1af6d010fa54f2be31041451763a2a74681234737d6f19aa2d3",
+    "language": "en",
+    "chars": 1015,
+    "blocks": 5,
+    "segments": 5
+  },
+  "stats": {
+    "segments": 5,
+    "translated": 5,
+    "missing": 0,
+    "source_chars": 1015,
+    "target_chars": 390,
+    "placeholder_spans": 22,
+    "locked_terms": 74,
+    "qa_errors": 0,
+    "qa_warnings": 1
+  },
+  "segments": [
+    {
+      "id": "P001",
+      "block_id": "B001",
+      "type": "heading",
+      "status": "ok",
+      "source": "# Effect of Annealing Temperature on the Microstructure of TiO2 Thin Films",
+      "target": "# 退火温度对 TiO2 薄膜微观结构的影响",
+      "notes": "",
+      "protected": {},
+      "source_chars": 74,
+      "target_chars": 22
+    },
+    {
+      "id": "P002",
+      "block_id": "B002",
+      "type": "heading",
+      "status": "ok",
+      "source": "## Abstract",
+      "target": "## 摘要",
+      "notes": "",
+      "protected": {},
+      "source_chars": 11,
+      "target_chars": 5
+    },
+    {
+      "id": "P003",
+      "block_id": "B003",
+      "type": "para",
+      "status": "ok",
+      "source": "Titanium dioxide (TiO2) thin films were deposited on fused silica substrates by magnetron sputtering and annealed at 300–500 °C in air [1,2]. X-ray diffraction (XRD) showed that the anatase-to-rutile phase transition began at 450 °C, with the rutile fraction increasing from 8.5% to 62.3% as the temperature rose from 450 to 500 °C (Fig. 2a). The specific surface area decreased from 48.2 to 21.7 m2/g, while the band gap narrowed from 3.24 to 3.08 eV. These results suggest that annealing temperature is a dominant factor controlling both phase composition and optical response, although the underlying mechanism remains under debate [3].",
+      "target": "二氧化钛（TiO2）薄膜通过磁控溅射沉积在熔融石英基底上，并在空气中于 300–500 °C 下退火 [1,2]。X 射线衍射（XRD）表明，锐钛矿向金红石的相变始于 450 °C；随着温度由 450 升至 500 °C，金红石相分数从 8.5% 增至 62.3%（Fig. 2a）。比表面积由 48.2 降至 21.7 m2/g，带隙则由 3.24 收窄至 3.08 eV。上述结果表明，退火温度是同时控制相组成与光学响应的主导因素，但其内在机制仍存在争议 [3]。",
+      "notes": "",
+      "protected": {
+        "citation": 2,
+        "crossref": 1,
+        "quantity": 7,
+        "number": 4
+      },
+      "source_chars": 639,
+      "target_chars": 234
+    },
+    {
+      "id": "P004",
+      "block_id": "B004",
+      "type": "heading",
+      "status": "ok",
+      "source": "## 2. Results",
+      "target": "## 2. 结果",
+      "notes": "",
+      "protected": {},
+      "source_chars": 13,
+      "target_chars": 8
+    },
+    {
+      "id": "P005",
+      "block_id": "B005",
+      "type": "para",
+      "status": "ok",
+      "source": "The diffraction peak at 2θ = 25.3° corresponds to the (101) plane of anatase. After annealing at 500 °C, a new peak appeared at 27.4°, which is assigned to the (110) plane of rutile (Fig. 2b). The volume fraction of rutile, estimated by the Spurr equation, reached 62.3% ± 2.1%.",
+      "target": "2θ = 25.3° 处的衍射峰对应于锐钛矿的（101）晶面。在 500 °C 下退火后，于 27.4° 处出现一个新峰，归属于金红石的（110）晶面（Fig. 2b）。由 Spurr 公式估算的金红石体积分数达到 62.3% ± 2.1%。",
+      "notes": "",
+      "protected": {
+        "crossref": 1,
+        "quantity": 3,
+        "number": 4
+      },
+      "source_chars": 278,
+      "target_chars": 121
+    }
+  ],
+  "glossary": {
+    "path": "glossary.json",
+    "locked": 74,
+    "proposed": 3,
+    "entries": [
+      {
+        "id": "T001",
+        "source": "abstract",
+        "target": "摘要",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 1,
+        "segments": [
+          "P002"
+        ]
+      },
+      {
+        "id": "T002",
+        "source": "introduction",
+        "target": "引言",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T003",
+        "source": "methods",
+        "target": "方法",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T004",
+        "source": "results and discussion",
+        "target": "结果与讨论",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T005",
+        "source": "conclusion",
+        "target": "结论",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T006",
+        "source": "supplementary material",
+        "target": "补充材料",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T007",
+        "source": "manuscript",
+        "target": "稿件",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T008",
+        "source": "peer review",
+        "target": "同行评审",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T009",
+        "source": "reviewer",
+        "target": "审稿人",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T010",
+        "source": "figure",
+        "target": "图",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T011",
+        "source": "table",
+        "target": "表",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T012",
+        "source": "equation",
+        "target": "公式",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 1,
+        "segments": [
+          "P005"
+        ]
+      },
+      {
+        "id": "T013",
+        "source": "reference",
+        "target": "参考文献",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "structure",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T014",
+        "source": "significance",
+        "target": "显著性",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "statistics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T015",
+        "source": "confidence interval",
+        "target": "置信区间",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "statistics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T016",
+        "source": "standard deviation",
+        "target": "标准差",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "statistics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T017",
+        "source": "uncertainty",
+        "target": "不确定度",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "statistics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T018",
+        "source": "reproducibility",
+        "target": "可重复性",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "statistics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T019",
+        "source": "calibration",
+        "target": "校准",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "statistics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T020",
+        "source": "baseline",
+        "target": "基线",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "statistics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T021",
+        "source": "sample",
+        "target": "样品",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T022",
+        "source": "specimen",
+        "target": "试样",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T023",
+        "source": "nanoparticle",
+        "target": "纳米颗粒",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [
+          "纳米粒子"
+        ],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T024",
+        "source": "morphology",
+        "target": "形貌",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T025",
+        "source": "microstructure",
+        "target": "微观结构",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 1,
+        "segments": [
+          "P001"
+        ]
+      },
+      {
+        "id": "T026",
+        "source": "particle size",
+        "target": "粒径",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T027",
+        "source": "specific surface area",
+        "target": "比表面积",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 1,
+        "segments": [
+          "P003"
+        ]
+      },
+      {
+        "id": "T028",
+        "source": "pore size distribution",
+        "target": "孔径分布",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T029",
+        "source": "lattice",
+        "target": "晶格",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T030",
+        "source": "phase",
+        "target": "相",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 2,
+        "segments": [
+          "P003"
+        ]
+      },
+      {
+        "id": "T031",
+        "source": "diffraction peak",
+        "target": "衍射峰",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 1,
+        "segments": [
+          "P005"
+        ]
+      },
+      {
+        "id": "T032",
+        "source": "thin film",
+        "target": "薄膜",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T033",
+        "source": "substrate",
+        "target": "基底",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T034",
+        "source": "composite",
+        "target": "复合材料",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T035",
+        "source": "polymer",
+        "target": "聚合物",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T036",
+        "source": "catalyst",
+        "target": "催化剂",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T037",
+        "source": "adsorption",
+        "target": "吸附",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T038",
+        "source": "desorption",
+        "target": "脱附",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T039",
+        "source": "isotherm",
+        "target": "等温线",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T040",
+        "source": "kinetics",
+        "target": "动力学",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T041",
+        "source": "activation energy",
+        "target": "活化能",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T042",
+        "source": "degradation",
+        "target": "降解",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T043",
+        "source": "corrosion",
+        "target": "腐蚀",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T044",
+        "source": "annealing",
+        "target": "退火",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 3,
+        "segments": [
+          "P001",
+          "P003",
+          "P005"
+        ]
+      },
+      {
+        "id": "T045",
+        "source": "sintering",
+        "target": "烧结",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T046",
+        "source": "deposition",
+        "target": "沉积",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "materials",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T047",
+        "source": "yield",
+        "target": "产率",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "chemistry",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T048",
+        "source": "conversion",
+        "target": "转化率",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "chemistry",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T049",
+        "source": "selectivity",
+        "target": "选择性",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "chemistry",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T050",
+        "source": "sensitivity",
+        "target": "灵敏度",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "chemistry",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T051",
+        "source": "viscosity",
+        "target": "黏度",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "chemistry",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T052",
+        "source": "shear rate",
+        "target": "剪切速率",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "chemistry",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T053",
+        "source": "strain",
+        "target": "应变",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "mechanics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T054",
+        "source": "stress",
+        "target": "应力",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "mechanics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T055",
+        "source": "elastic modulus",
+        "target": "弹性模量",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "mechanics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T056",
+        "source": "tensile strength",
+        "target": "抗拉强度",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "mechanics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T057",
+        "source": "fatigue",
+        "target": "疲劳",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "mechanics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T058",
+        "source": "fracture",
+        "target": "断裂",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "mechanics",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T059",
+        "source": "transmission electron microscopy",
+        "target": "透射电子显微镜",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T060",
+        "source": "scanning electron microscopy",
+        "target": "扫描电子显微镜",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T061",
+        "source": "X-ray diffraction",
+        "target": "X 射线衍射",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 1,
+        "segments": [
+          "P003"
+        ]
+      },
+      {
+        "id": "T062",
+        "source": "Fourier transform infrared spectroscopy",
+        "target": "傅里叶变换红外光谱",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T063",
+        "source": "nuclear magnetic resonance",
+        "target": "核磁共振",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T064",
+        "source": "differential scanning calorimetry",
+        "target": "差示扫描量热法",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T065",
+        "source": "thermogravimetric analysis",
+        "target": "热重分析",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T066",
+        "source": "photoluminescence",
+        "target": "光致发光",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T067",
+        "source": "band gap",
+        "target": "带隙",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 1,
+        "segments": [
+          "P003"
+        ]
+      },
+      {
+        "id": "T068",
+        "source": "binding energy",
+        "target": "结合能",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T069",
+        "source": "conductivity",
+        "target": "电导率",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "instrument",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T070",
+        "source": "in situ",
+        "target": "原位",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [
+          "原地"
+        ],
+        "domain": "method",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T071",
+        "source": "ex situ",
+        "target": "非原位",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "method",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T072",
+        "source": "wt%",
+        "target": "质量分数",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "unit",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T073",
+        "source": "at%",
+        "target": "原子分数",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "unit",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T074",
+        "source": "ppm",
+        "target": "百万分之一",
+        "status": "locked",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "unit",
+        "origin": "seed",
+        "occurrences": 0,
+        "segments": []
+      },
+      {
+        "id": "T075",
+        "source": "XRD",
+        "target": "",
+        "status": "proposed",
+        "case_sensitive": true,
+        "variants": [],
+        "domain": "",
+        "origin": "acronym",
+        "occurrences": 1,
+        "segments": [
+          "P003"
+        ]
+      },
+      {
+        "id": "T076",
+        "source": "annealing temperature",
+        "target": "",
+        "status": "proposed",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "",
+        "origin": "phrase",
+        "occurrences": 2,
+        "segments": [
+          "P001",
+          "P003"
+        ]
+      },
+      {
+        "id": "T077",
+        "source": "tio thin films",
+        "target": "",
+        "status": "proposed",
+        "case_sensitive": false,
+        "variants": [],
+        "domain": "",
+        "origin": "phrase",
+        "occurrences": 2,
+        "segments": [
+          "P001",
+          "P003"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "path": "qa-report.json",
+    "passed": true,
+    "strict_passed": false,
+    "errors": 0,
+    "warnings": 1,
+    "checks": [
+      {
+        "id": "COVERAGE",
+        "severity": "error",
+        "status": "pass",
+        "detail": "all 5 segments translated",
+        "segments": []
+      },
+      {
+        "id": "ORDER",
+        "severity": "error",
+        "status": "pass",
+        "detail": "segment ids are contiguous and ordered",
+        "segments": []
+      },
+      {
+        "id": "PLACEHOLDER",
+        "severity": "error",
+        "status": "pass",
+        "detail": "every protected span restored exactly once",
+        "segments": []
+      },
+      {
+        "id": "NUMBERS",
+        "severity": "error",
+        "status": "pass",
+        "detail": "numeric surface forms preserved",
+        "segments": []
+      },
+      {
+        "id": "CITATIONS",
+        "severity": "error",
+        "status": "pass",
+        "detail": "citation markers preserved",
+        "segments": []
+      },
+      {
+        "id": "CROSSREFS",
+        "severity": "error",
+        "status": "pass",
+        "detail": "figure/table/section refs preserved",
+        "segments": []
+      },
+      {
+        "id": "TABLE_SHAPE",
+        "severity": "error",
+        "status": "pass",
+        "detail": "table row/column counts preserved",
+        "segments": []
+      },
+      {
+        "id": "UNTRANSLATED",
+        "severity": "error",
+        "status": "pass",
+        "detail": "no segment left in the source language",
+        "segments": []
+      },
+      {
+        "id": "LENGTH_RATIO",
+        "severity": "warning",
+        "status": "pass",
+        "detail": "target/source length within 0.15–1.6",
+        "segments": []
+      },
+      {
+        "id": "SENTENCE_PARITY",
+        "severity": "warning",
+        "status": "pass",
+        "detail": "sentence counts track the source",
+        "segments": []
+      },
+      {
+        "id": "GLOSSARY_LOCKED",
+        "severity": "error",
+        "status": "pass",
+        "detail": "11 locked term occurrences honoured",
+        "segments": []
+      },
+      {
+        "id": "ACRONYMS",
+        "severity": "warning",
+        "status": "pass",
+        "detail": "acronyms carried into the target",
+        "segments": []
+      },
+      {
+        "id": "GLOSSARY_PROPOSED",
+        "severity": "warning",
+        "status": "fail",
+        "detail": "3 proposed term(s) still without a target: T075,T076,T077",
+        "segments": []
+      }
+    ]
+  },
+  "uncertainty": [],
+  "change_log": [
+    {
+      "segment_id": "P001",
+      "preserved": {},
+      "notes": ""
+    },
+    {
+      "segment_id": "P002",
+      "preserved": {},
+      "notes": ""
+    },
+    {
+      "segment_id": "P003",
+      "preserved": {
+        "citation": 2,
+        "crossref": 1,
+        "quantity": 7,
+        "number": 4
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "P004",
+      "preserved": {},
+      "notes": ""
+    },
+    {
+      "segment_id": "P005",
+      "preserved": {
+        "crossref": 1,
+        "quantity": 3,
+        "number": 4
+      },
+      "notes": ""
+    }
+  ],
+  "generated_at": "2026-12-03T16:27:43Z",
+  "generator": "scripts/assemble.py"
+}

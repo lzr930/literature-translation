@@ -1,0 +1,360 @@
+{
+  "skill": "literature-translation",
+  "version": "1.0.0",
+  "challenge_id": "product-arena-01-5a9928c1",
+  "entrypoint": "src/reproduce.py",
+  "install_root": "skills/",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 2178
+    },
+    {
+      "path": "GITHUB_URL.txt",
+      "bytes": 58
+    },
+    {
+      "path": "README.md",
+      "bytes": 9503
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 9303
+    },
+    {
+      "path": "arm_manifest.json",
+      "bytes": 3762
+    },
+    {
+      "path": "characterization.json",
+      "bytes": 6919
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 500
+    },
+    {
+      "path": "assets/glossary-seed.json",
+      "bytes": 6086
+    },
+    {
+      "path": "assets/protected-patterns.json",
+      "bytes": 1795
+    },
+    {
+      "path": "assets/style-rules.json",
+      "bytes": 1369
+    },
+    {
+      "path": "environment/resources.yaml",
+      "bytes": 3862
+    },
+    {
+      "path": "examples/demo-case/input/case.md",
+      "bytes": 1034
+    },
+    {
+      "path": "examples/demo-case/output/alignment.tsv",
+      "bytes": 1976
+    },
+    {
+      "path": "examples/demo-case/output/bilingual.md",
+      "bytes": 2637
+    },
+    {
+      "path": "examples/demo-case/output/glossary.json",
+      "bytes": 21428
+    },
+    {
+      "path": "examples/demo-case/output/prompt-batch-example.md",
+      "bytes": 2449
+    },
+    {
+      "path": "examples/demo-case/output/protected.json",
+      "bytes": 4737
+    },
+    {
+      "path": "examples/demo-case/output/qa-report.json",
+      "bytes": 2526
+    },
+    {
+      "path": "examples/demo-case/output/result.json",
+      "bytes": 30360
+    },
+    {
+      "path": "examples/demo-case/output/translations.jsonl",
+      "bytes": 1126
+    },
+    {
+      "path": "references/failure-handling.md",
+      "bytes": 2093
+    },
+    {
+      "path": "references/output-contract.md",
+      "bytes": 2531
+    },
+    {
+      "path": "references/protected-spans.md",
+      "bytes": 2807
+    },
+    {
+      "path": "references/qa-checks.md",
+      "bytes": 3215
+    },
+    {
+      "path": "references/segmentation-and-alignment.md",
+      "bytes": 2746
+    },
+    {
+      "path": "references/terminology-governance.md",
+      "bytes": 2340
+    },
+    {
+      "path": "references/workflow.md",
+      "bytes": 2645
+    },
+    {
+      "path": "schemas/arm-manifest-v1.json",
+      "bytes": 10567
+    },
+    {
+      "path": "schemas/characterization-v1.json",
+      "bytes": 4328
+    },
+    {
+      "path": "schemas/trace-step-v1.json",
+      "bytes": 1654
+    },
+    {
+      "path": "scripts/apply_translation.py",
+      "bytes": 3895
+    },
+    {
+      "path": "scripts/assemble.py",
+      "bytes": 7372
+    },
+    {
+      "path": "scripts/audit.py",
+      "bytes": 11072
+    },
+    {
+      "path": "scripts/extract_terms.py",
+      "bytes": 7370
+    },
+    {
+      "path": "scripts/intake.py",
+      "bytes": 5847
+    },
+    {
+      "path": "scripts/protect.py",
+      "bytes": 2789
+    },
+    {
+      "path": "scripts/render_prompt.py",
+      "bytes": 6625
+    },
+    {
+      "path": "scripts/selfcheck.py",
+      "bytes": 17997
+    },
+    {
+      "path": "scripts/translib.py",
+      "bytes": 12917
+    },
+    {
+      "path": "skills/CHANGELOG.md",
+      "bytes": 2178
+    },
+    {
+      "path": "skills/README.md",
+      "bytes": 9503
+    },
+    {
+      "path": "skills/SKILL.md",
+      "bytes": 9303
+    },
+    {
+      "path": "skills/assets/glossary-seed.json",
+      "bytes": 6086
+    },
+    {
+      "path": "skills/assets/protected-patterns.json",
+      "bytes": 1795
+    },
+    {
+      "path": "skills/assets/style-rules.json",
+      "bytes": 1369
+    },
+    {
+      "path": "skills/examples/demo-case/input/case.md",
+      "bytes": 1034
+    },
+    {
+      "path": "skills/examples/demo-case/output/alignment.tsv",
+      "bytes": 1976
+    },
+    {
+      "path": "skills/examples/demo-case/output/bilingual.md",
+      "bytes": 2637
+    },
+    {
+      "path": "skills/examples/demo-case/output/glossary.json",
+      "bytes": 21428
+    },
+    {
+      "path": "skills/examples/demo-case/output/prompt-batch-example.md",
+      "bytes": 2449
+    },
+    {
+      "path": "skills/examples/demo-case/output/protected.json",
+      "bytes": 4737
+    },
+    {
+      "path": "skills/examples/demo-case/output/qa-report.json",
+      "bytes": 2526
+    },
+    {
+      "path": "skills/examples/demo-case/output/result.json",
+      "bytes": 30360
+    },
+    {
+      "path": "skills/examples/demo-case/output/translations.jsonl",
+      "bytes": 1126
+    },
+    {
+      "path": "skills/references/failure-handling.md",
+      "bytes": 2093
+    },
+    {
+      "path": "skills/references/output-contract.md",
+      "bytes": 2531
+    },
+    {
+      "path": "skills/references/protected-spans.md",
+      "bytes": 2807
+    },
+    {
+      "path": "skills/references/qa-checks.md",
+      "bytes": 3215
+    },
+    {
+      "path": "skills/references/segmentation-and-alignment.md",
+      "bytes": 2746
+    },
+    {
+      "path": "skills/references/terminology-governance.md",
+      "bytes": 2340
+    },
+    {
+      "path": "skills/references/workflow.md",
+      "bytes": 2645
+    },
+    {
+      "path": "skills/scripts/apply_translation.py",
+      "bytes": 3895
+    },
+    {
+      "path": "skills/scripts/assemble.py",
+      "bytes": 7372
+    },
+    {
+      "path": "skills/scripts/audit.py",
+      "bytes": 11072
+    },
+    {
+      "path": "skills/scripts/extract_terms.py",
+      "bytes": 7370
+    },
+    {
+      "path": "skills/scripts/intake.py",
+      "bytes": 5847
+    },
+    {
+      "path": "skills/scripts/protect.py",
+      "bytes": 2789
+    },
+    {
+      "path": "skills/scripts/render_prompt.py",
+      "bytes": 6625
+    },
+    {
+      "path": "skills/scripts/selfcheck.py",
+      "bytes": 17997
+    },
+    {
+      "path": "skills/scripts/translib.py",
+      "bytes": 12917
+    },
+    {
+      "path": "skills/tests/fixtures/case-a.md",
+      "bytes": 1034
+    },
+    {
+      "path": "skills/tests/fixtures/case-a.translations.jsonl",
+      "bytes": 1126
+    },
+    {
+      "path": "skills/tests/fixtures/case-b.md",
+      "bytes": 714
+    },
+    {
+      "path": "skills/tests/fixtures/case-b.translations.jsonl",
+      "bytes": 850
+    },
+    {
+      "path": "src/arm_validate.py",
+      "bytes": 6233
+    },
+    {
+      "path": "src/build_install.py",
+      "bytes": 2554
+    },
+    {
+      "path": "src/format_check.py",
+      "bytes": 12992
+    },
+    {
+      "path": "src/package_bundle.py",
+      "bytes": 4806
+    },
+    {
+      "path": "src/reproduce.py",
+      "bytes": 6976
+    },
+    {
+      "path": "src/write_trace.py",
+      "bytes": 6844
+    },
+    {
+      "path": "tests/fixtures/case-a.md",
+      "bytes": 1034
+    },
+    {
+      "path": "tests/fixtures/case-a.translations.jsonl",
+      "bytes": 1126
+    },
+    {
+      "path": "tests/fixtures/case-b.md",
+      "bytes": 714
+    },
+    {
+      "path": "tests/fixtures/case-b.translations.jsonl",
+      "bytes": 850
+    }
+  ],
+  "counts": {
+    "files": 84,
+    "references": 7,
+    "scripts": 9,
+    "tests": 4,
+    "install_files": 35,
+    "install_bytes": 196492,
+    "bytes": 465039
+  },
+  "validation": {
+    "command": "python3 src/reproduce.py",
+    "result": "PASS",
+    "checks": "57 self-check + 11 format + 3 ARM schema"
+  },
+  "notes": "SKILL.md is the entry point and carries the result.json contract; references/ holds the rules (terminology, segmentation, protected spans, QA, failure handling); scripts/ are stdlib-only and deterministic; skills/ is the generated install copy; examples/demo-case is a real run over a 1015-character excerpt, labelled as an example."
+}

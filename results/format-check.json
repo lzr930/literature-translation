@@ -1,0 +1,79 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "json-parse",
+      "files": 22,
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "jsonl-parse",
+      "rows": 52,
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "yaml-shape",
+      "file": "environment/resources.yaml",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "skill-frontmatter",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "readme-shape",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "markdown-links",
+      "files": 30,
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "install-package-size",
+      "dir": "skills/",
+      "files": 35,
+      "total_bytes": 196492,
+      "largest": {
+        "path": "examples/demo-case/output/result.json",
+        "bytes": 30360
+      },
+      "limits": {
+        "files": 50,
+        "file_bytes": 512000,
+        "total_bytes": 2097152
+      },
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "arm-manifest-paths",
+      "ok": true,
+      "deferred_to_this_run": [],
+      "problems": []
+    },
+    {
+      "check": "trace-format",
+      "rows": 22,
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "text-hygiene",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "demo-case",
+      "ok": true,
+      "problems": []
+    }
+  ],
+  "failures": 0
+}

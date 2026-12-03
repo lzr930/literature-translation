@@ -1,0 +1,142 @@
+{
+  "arm_version": "1.1",
+  "paper": {
+    "title": "阅读03｜文献翻译 (product-arena-01-5a9928c1)",
+    "challenge_id": "product-arena-01-5a9928c1"
+  },
+  "entrypoint": "src/reproduce.py",
+  "environment": {
+    "dependencies": "requirements.txt",
+    "python_version": "3.12",
+    "gpu_required": false,
+    "estimated_runtime_minutes": 1
+  },
+  "execution": {
+    "log_path": "results/run.log",
+    "exit_code": 0,
+    "ran_at": "2026-12-03T16:35:26Z",
+    "wall_time_s": 760,
+    "ran_by": "agent:deepseek-harness/deepseek-flash",
+    "artifacts": [
+      {
+        "id": "skill",
+        "path": "SKILL.md",
+        "type": "data",
+        "format": "txt",
+        "checksum_sha256": "2df73de7d021392452037620dc572ba0e22fc8c8121b49fec5043d0171bdf3a8"
+      },
+      {
+        "id": "skill-package",
+        "path": "skills/SKILL.md",
+        "type": "data",
+        "format": "txt",
+        "checksum_sha256": "2df73de7d021392452037620dc572ba0e22fc8c8121b49fec5043d0171bdf3a8"
+      },
+      {
+        "id": "validation-log",
+        "path": "results/run.log",
+        "type": "log",
+        "format": "txt",
+        "checksum_sha256": "26c31b30213c6b8a4a790d84060ce872b83986cae5dada957ef5e6a368945ffe"
+      },
+      {
+        "id": "format-report",
+        "path": "results/format-check.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "fcc21e680f0a715afa7931e9117877ff82dc7038a8908f3538d79e4c133324bd"
+      },
+      {
+        "id": "skill-manifest",
+        "path": "results/skill_manifest.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "4976cb0a7ee7859e929cabf3e25bed4190044b47157f54313c05e122fe343e29"
+      },
+      {
+        "id": "arm-validation",
+        "path": "results/arm-validation.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "4c6d712a06730b50bfed057d1230c53aa8d0cab846604e80079342ff6e2b50f7"
+      },
+      {
+        "id": "demo-result",
+        "path": "examples/demo-case/output/result.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "add3fa5fd62ab01794c5784c36f8eda5b6780f9d4898159ab64579c91ffedcb4"
+      },
+      {
+        "id": "demo-bilingual",
+        "path": "examples/demo-case/output/bilingual.md",
+        "type": "data",
+        "format": "txt",
+        "checksum_sha256": "801e3e854421d82354a15b02aba69075a20ef84a9ded5afe2fd6678a8a588237"
+      }
+    ]
+  },
+  "expected_outputs": [
+    {
+      "name": "skill-package",
+      "type": "data",
+      "produced_by": [
+        "skill",
+        "skill-package"
+      ],
+      "comparison_method": "custom"
+    },
+    {
+      "name": "self-test",
+      "type": "log",
+      "produced_by": [
+        "validation-log"
+      ],
+      "comparison_method": "exact_match",
+      "expected_value": "57 checks, 0 failed"
+    },
+    {
+      "name": "format-gate",
+      "type": "data",
+      "produced_by": [
+        "format-report"
+      ],
+      "comparison_method": "exact_match",
+      "expected_value": "PASS"
+    },
+    {
+      "name": "arm-schema",
+      "type": "data",
+      "produced_by": [
+        "arm-validation"
+      ],
+      "comparison_method": "exact_match",
+      "expected_value": "PASS"
+    },
+    {
+      "name": "demo-bilingual-output",
+      "type": "data",
+      "produced_by": [
+        "demo-result",
+        "demo-bilingual"
+      ],
+      "comparison_method": "custom"
+    }
+  ],
+  "characterization": {
+    "path": "characterization.json"
+  },
+  "trace": "trace/trace.jsonl",
+  "skills_used": [
+    {
+      "skill_id": "literature-translation",
+      "version": "1.0.0"
+    }
+  ],
+  "agents_used": [
+    {
+      "agent_id": "deepseek-harness/deepseek-flash",
+      "role": "authoring, validation"
+    }
+  ]
+}

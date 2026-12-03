@@ -1,0 +1,110 @@
+{
+  "case_id": "demo-01",
+  "passed": true,
+  "strict_passed": false,
+  "error_count": 0,
+  "warning_count": 1,
+  "checks": [
+    {
+      "id": "COVERAGE",
+      "severity": "error",
+      "status": "pass",
+      "detail": "all 5 segments translated",
+      "segments": []
+    },
+    {
+      "id": "ORDER",
+      "severity": "error",
+      "status": "pass",
+      "detail": "segment ids are contiguous and ordered",
+      "segments": []
+    },
+    {
+      "id": "PLACEHOLDER",
+      "severity": "error",
+      "status": "pass",
+      "detail": "every protected span restored exactly once",
+      "segments": []
+    },
+    {
+      "id": "NUMBERS",
+      "severity": "error",
+      "status": "pass",
+      "detail": "numeric surface forms preserved",
+      "segments": []
+    },
+    {
+      "id": "CITATIONS",
+      "severity": "error",
+      "status": "pass",
+      "detail": "citation markers preserved",
+      "segments": []
+    },
+    {
+      "id": "CROSSREFS",
+      "severity": "error",
+      "status": "pass",
+      "detail": "figure/table/section refs preserved",
+      "segments": []
+    },
+    {
+      "id": "TABLE_SHAPE",
+      "severity": "error",
+      "status": "pass",
+      "detail": "table row/column counts preserved",
+      "segments": []
+    },
+    {
+      "id": "UNTRANSLATED",
+      "severity": "error",
+      "status": "pass",
+      "detail": "no segment left in the source language",
+      "segments": []
+    },
+    {
+      "id": "LENGTH_RATIO",
+      "severity": "warning",
+      "status": "pass",
+      "detail": "target/source length within 0.15–1.6",
+      "segments": []
+    },
+    {
+      "id": "SENTENCE_PARITY",
+      "severity": "warning",
+      "status": "pass",
+      "detail": "sentence counts track the source",
+      "segments": []
+    },
+    {
+      "id": "GLOSSARY_LOCKED",
+      "severity": "error",
+      "status": "pass",
+      "detail": "11 locked term occurrences honoured",
+      "segments": []
+    },
+    {
+      "id": "ACRONYMS",
+      "severity": "warning",
+      "status": "pass",
+      "detail": "acronyms carried into the target",
+      "segments": []
+    },
+    {
+      "id": "GLOSSARY_PROPOSED",
+      "severity": "warning",
+      "status": "fail",
+      "detail": "3 proposed term(s) still without a target: T075,T076,T077",
+      "segments": []
+    }
+  ],
+  "stats": {
+    "segments": 5,
+    "translated": 5,
+    "source_chars": 1015,
+    "target_chars": 390,
+    "locked_terms": 74,
+    "term_occurrences_checked": 11,
+    "uncertain_items": 0
+  },
+  "uncertain": []
+}

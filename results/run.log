@@ -1,0 +1,127 @@
+literature-translation bundle validation
+root=C:\Users\lizongrui\Documents\deepseek-harness\default-workspace\deliverable\arm-translation
+SKILL.md                                     ok
+README.md                                    ok
+CHANGELOG.md                                 ok
+GITHUB_URL.txt                               ok
+requirements.txt                             ok
+arm_manifest.json                            ok
+characterization.json                        ok
+environment/resources.yaml                   ok
+references/workflow.md                       ok
+references/terminology-governance.md         ok
+references/segmentation-and-alignment.md     ok
+references/protected-spans.md                ok
+references/qa-checks.md                      ok
+references/output-contract.md                ok
+references/failure-handling.md               ok
+scripts/translib.py                          ok
+scripts/intake.py                            ok
+scripts/extract_terms.py                     ok
+scripts/protect.py                           ok
+scripts/render_prompt.py                     ok
+scripts/apply_translation.py                 ok
+scripts/audit.py                             ok
+scripts/assemble.py                          ok
+scripts/selfcheck.py                         ok
+assets/glossary-seed.json                    ok
+assets/protected-patterns.json               ok
+assets/style-rules.json                      ok
+examples/demo-case/input/case.md             ok
+examples/demo-case/output/result.json        ok
+examples/demo-case/output/bilingual.md       ok
+tests/fixtures/case-a.md                     ok
+tests/fixtures/case-b.md                     ok
+src/build_install.py                         ok
+src/format_check.py                          ok
+src/arm_validate.py                          ok
+schemas/arm-manifest-v1.json                 ok
+schemas/characterization-v1.json             ok
+schemas/trace-step-v1.json                   ok
+SKILL.md frontmatter: checked
+running regression suite ...
+    patterns.json == translib defaults     ok
+    pattern count >= 10                    ok
+    seed glossary >= 60 entries            ok
+    seed targets are non-empty             ok
+    seed sources unique                    ok
+    intake case-a exits 0                  ok
+    case-a has 5 blocks                    ok
+    case-a language detected as en         ok
+    segments are P001..P005                ok
+    every block has a sha256               ok
+    extract_terms exits 0                  ok
+    glossary ids unique                    ok
+    locked terms all have targets          ok
+    glossary csv written                   ok
+    protect case-a exits 0                 ok
+    placeholders are unique                ok
+    citation+quantity+crossref protected   ok
+    protected digits removed from mask     ok
+    protection is deterministic            ok
+    render_prompt exits 0                  ok
+    prompt file produced                   ok
+    prompt carries placeholders            ok
+    prompt carries locked glossary         ok
+    prompt does not leak a finished translation ok
+    apply valid exits 0                    ok
+    5/5 segments applied                   ok
+    valid translation audits clean         ok
+    audit reports zero errors              ok
+    assemble exits 0                       ok
+    result status success                  ok
+    result has 5 segments                  ok
+    result target has no raw placeholders  ok
+    result keeps case_id                   ok
+    bilingual.md written                   ok
+    alignment.tsv has header + 5 rows      ok
+    source_chars is counted                ok
+    result path is portable                ok
+    changed number is an error             ok
+    variant of locked term is an error     ok
+    dropped placeholder is an error        ok
+    invented placeholder is an error       ok
+    missing segment makes apply exit 1     ok
+    missing segment is a coverage error    ok
+    duplicate id is reported               ok
+    untranslated segment is an error       ok
+    case-b contains a table                ok
+    case-b equation is not translatable    ok
+    case-b applies cleanly                 ok
+    case-b audits clean                    ok
+    dropped table row is an error          ok
+    sentence_count english                 ok
+    sentence_count chinese                 ok
+    citation ranges expand                 ok
+    numbers normalise minus                ok
+    guess_language zh                      ok
+    gb18030 fallback                       ok
+    empty input fails honestly             ok
+  
+  SELFCHECK: 57 checks, 0 failed
+regression suite exit code: 0
+running install build ...
+  BUILD: skills/ <- 35 files
+install build exit code: 0
+running format gate ...
+  json-parse               ok
+  jsonl-parse              ok
+  yaml-shape               ok
+  skill-frontmatter        ok
+  readme-shape             ok
+  markdown-links           ok
+  install-package-size     ok
+  arm-manifest-paths       ok
+  trace-format             ok
+  text-hygiene             ok
+  demo-case                ok
+  FORMAT RESULT: PASS
+format gate exit code: 0
+running arm schema ...
+  arm_manifest.json            ok
+  characterization.json        ok
+  trace/trace.jsonl            ok
+  ARM SCHEMA RESULT: PASS
+arm schema exit code: 0
+RESULT: PASS
+manifest: results/skill_manifest.json (84 files, 465039 bytes; install 35 files, 196492 bytes)

@@ -1,0 +1,94 @@
+# Resource manifest for the weekly-skill evaluation harness.
+# All file paths are relative to this directory (environment/).
+schema: weekly-skill.resources/1
+
+skill:
+  name: weekly-skill
+  version: "1.0.0"
+  entrypoint: ../SKILL.md
+  language: [zh, en]
+
+runtime:
+  python: ">=3.8"
+  # Deliberately dependency-free: slicing, protection, auditing and assembling all
+  # run on the standard library, so the Skill works in a bare container.
+  required: []
+  recommended: []
+  optional:
+    - name: pdftotext
+      package: poppler-utils
+      why: only when the case material arrives as a PDF with a real text layer
+      fallback: pypdf -> platform PDF tool -> ask the user for the text
+    - name: pypdf
+      why: pure-python fallback for PDF text extraction
+      fallback: pdftotext -> platform PDF tool
+  system: []
+  network: false
+
+files:
+  - path: ../SKILL.md
+    role: entry point, trigger rules, 7-step workflow, result.json contract
+  - path: ../references/workflow.md
+    role: full pipeline, batch sizing, retry policy, budget use
+  - path: ../references/terminology-governance.md
+    role: term extraction, locking, conflict resolution, glossary maintenance
+  - path: ../references/segmentation-and-alignment.md
+    role: block splitting, segment ids, cross-page handling, alignment format
+  - path: ../references/protected-spans.md
+    role: protected span classes, placeholder naming, restore rules
+  - path: ../references/qa-checks.md
+    role: 9 hard errors and 4 warnings with pass/fail criteria
+  - path: ../references/output-contract.md
+    role: result.json fields, status tiers, per-file contents
+  - path: ../references/failure-handling.md
+    role: scans, image formulas, mixed language, truncated source
+  - path: ../scripts/translib.py
+    role: shared primitives (splitting, placeholders, numbers, citations, encoding)
+  - path: ../scripts/intake.py
+    role: material -> blocks + segment ids + sha256 + language
+  - path: ../scripts/extract_terms.py
+    role: build glossary from seed, acronyms and repeated noun phrases
+  - path: ../scripts/protect.py
+    role: replace protected spans with placeholders before translation
+  - path: ../scripts/render_prompt.py
+    role: render per-batch translation prompts with locked terms and context
+  - path: ../scripts/apply_translation.py
+    role: model JSONL -> restore placeholders -> applied.json
+  - path: ../scripts/audit.py
+    role: deterministic conservation audit, exit 1 on hard errors
+  - path: ../scripts/assemble.py
+    role: write result.json, bilingual.md, alignment.tsv
+  - path: ../scripts/selfcheck.py
+    role: 57-check regression suite
+  - path: ../assets/glossary-seed.json
+    role: 74 bilingual terms covering structure, materials, characterisation, statistics
+  - path: ../assets/protected-patterns.json
+    role: 11 protection rules (citations, cross-refs, quantities, equations, DOIs)
+  - path: ../assets/style-rules.json
+    role: 10 machine-readable style rules
+  - path: ../examples/demo-case/input/case.md
+    role: minimal input example (not a formal case result)
+  - path: ../examples/demo-case/output/result.json
+    role: example output, labelled as example
+  - path: ../src/reproduce.py
+    role: bundle validator and regression entrypoint
+  - path: ../tests/fixtures/case-a.md
+    role: abstract-style case with citations, cross-refs and quantities
+  - path: ../tests/fixtures/case-b.md
+    role: case with a table and a display equation
+
+outputs:
+  - /app/work/source.json
+  - /app/work/segments.jsonl
+  - /app/work/intake-report.json
+  - /app/work/glossary.json
+  - /app/work/glossary.csv
+  - /app/work/protected.json
+  - /app/work/translations.jsonl
+  - /app/work/applied.json
+  - /app/work/qa-report.json
+  - /app/output/result.json
+  - /app/output/bilingual.md
+  - /app/output/alignment.tsv
+  - /app/output/glossary.json
+  - /app/output/qa-report.json

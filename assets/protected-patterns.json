@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "note": "Ordered: earlier patterns win. Keep in sync with DEFAULT_PATTERNS in scripts/translib.py; tests check the two agree.",
+  "patterns": [
+    {"id": "display_math", "label": "equation", "regex": "\\$\\$[\\s\\S]{1,600}?\\$\\$"},
+    {"id": "inline_math", "label": "equation", "regex": "(?<!\\\\)\\$[^$\\n]{1,200}\\$"},
+    {"id": "latex_cite", "label": "citation", "regex": "\\\\cite[a-zA-Z]*\\{[^}]{0,200}\\}"},
+    {"id": "bracket_cite", "label": "citation", "regex": "\\[\\d{1,3}(?:\\s*[-,–]\\s*\\d{1,3})*\\]"},
+    {"id": "author_year", "label": "citation", "regex": "\\([A-Z][A-Za-z\\-']+(?:\\s+(?:et\\s+al\\.|and\\s+[A-Z][A-Za-z\\-']+))?,?\\s+(?:19|20)\\d{2}[a-z]?\\)"},
+    {"id": "crossref", "label": "crossref", "regex": "\\b(?:Fig(?:ure)?s?\\.?|Tables?|Tab\\.|Eqs?\\.?|Equations?|Sections?|Sec\\.|Supplementary\\s+(?:Fig(?:ure)?|Table)\\.?)\\s*\\d+[A-Za-z]?(?:\\s?\\([a-z0-9]\\))?(?:\\s?(?:and|,|–|-)\\s?\\d+[A-Za-z]?)?"},
+    {"id": "doi", "label": "doi", "regex": "\\b10\\.\\d{4,9}/[-._;()/:A-Za-z0-9]+\\b"},
+    {"id": "url", "label": "url", "regex": "https?://[^\\s)\\]>]+"},
+    {"id": "pvalue", "label": "statistic", "regex": "\\b(?:\\bp\\s?[<>=≤≥]\\s?0?\\.\\d+|\\b95%\\s?CI\\b|\\bn\\s?=\\s?\\d+)"},
+    {"id": "number_unit", "label": "quantity", "regex": "(?<![\\w.])[−+\\-]?\\d+(?:[.,]\\d+)?(?:\\s?[x×]\\s?10\\^?[−+\\-]?\\d+)?\\s?(?:%|‰|°C|K|Pa|kPa|MPa|GPa|nm|µm|μm|mm|cm|m|km|nL|µL|μL|mL|L|ng|µg|μg|mg|g|kg|mol|mmol|µmol|μmol|nM|µM|μM|mM|M|Hz|kHz|MHz|GHz|s|ms|µs|μs|min|h|d|eV|keV|MeV|GeV|W|kW|mW|V|mV|A|mA|Ω|ohm|rpm|Da|kDa|bp|kb|wt%|at%|vol%|at\\.%|wt\\.%)(?:[23](?:\\/(?:g|kg|L|mL|mol))?)?(?![A-Za-z])"},
+    {"id": "pure_number", "label": "number", "regex": "(?<![\\w.])[−+\\-]?\\d+(?:\\.\\d+)?(?![\\w.])"}
+  ]
+}
