@@ -9,7 +9,7 @@
     },
     {
       "check": "jsonl-parse",
-      "rows": 52,
+      "rows": 54,
       "ok": true,
       "problems": []
     },
@@ -31,7 +31,7 @@
     },
     {
       "check": "markdown-links",
-      "files": 30,
+      "files": 31,
       "ok": true,
       "problems": []
     },
@@ -39,7 +39,7 @@
       "check": "install-package-size",
       "dir": "skills/",
       "files": 35,
-      "total_bytes": 196492,
+      "total_bytes": 196746,
       "largest": {
         "path": "examples/demo-case/output/result.json",
         "bytes": 30360
@@ -60,7 +60,7 @@
     },
     {
       "check": "trace-format",
-      "rows": 22,
+      "rows": 24,
       "ok": true,
       "problems": []
     },

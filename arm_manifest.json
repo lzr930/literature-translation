@@ -14,8 +14,8 @@
   "execution": {
     "log_path": "results/run.log",
     "exit_code": 0,
-    "ran_at": "2026-12-03T16:35:26Z",
-    "wall_time_s": 760,
+    "ran_at": "2026-12-03T16:40:12Z",
+    "wall_time_s": 795,
     "ran_by": "agent:deepseek-harness/deepseek-flash",
     "artifacts": [
       {
@@ -37,28 +37,28 @@
         "path": "results/run.log",
         "type": "log",
         "format": "txt",
-        "checksum_sha256": "26c31b30213c6b8a4a790d84060ce872b83986cae5dada957ef5e6a368945ffe"
+        "checksum_sha256": "2fbf09362fa88c5222a9420bf1cfa195f02c4d61e8d9be486a503bb123cc8ed8"
       },
       {
         "id": "format-report",
         "path": "results/format-check.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "fcc21e680f0a715afa7931e9117877ff82dc7038a8908f3538d79e4c133324bd"
+        "checksum_sha256": "68fdd13c77d79dd1d0d327c01ebf3e4e603ba055dc992fc2c98512931c0f08a7"
       },
       {
         "id": "skill-manifest",
         "path": "results/skill_manifest.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "4976cb0a7ee7859e929cabf3e25bed4190044b47157f54313c05e122fe343e29"
+        "checksum_sha256": "69fc9d2a96498720690f665b4999ec8eb59b6a7840cc60c45b7c55d1772b223a"
       },
       {
         "id": "arm-validation",
         "path": "results/arm-validation.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "4c6d712a06730b50bfed057d1230c53aa8d0cab846604e80079342ff6e2b50f7"
+        "checksum_sha256": "2131a95187e11ca28cea67a0a64c69b84e40108dd2227ecd0227af90af09a9f7"
       },
       {
         "id": "demo-result",

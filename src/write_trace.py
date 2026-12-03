@@ -67,6 +67,10 @@ ROWS = [
      "任何一项坏掉就 RESULT: FAIL，评审可以重跑同一命令得到同一结论。"),
     ("tool_result", "t8", 120, "全链路校验通过",
      "57 self-check + 11 format + 3 ARM schema；安装包 35 文件 196402 字节（限制 50 / 500KB / 2MB）。"),
+    ("tool_call", "t9", 0, "重跑入口脚本作为最终锚点",
+     "python3 src/reproduce.py"),
+    ("tool_result", "t9", 15, "入口脚本返回 PASS",
+     "RESULT: PASS"),
     ("artifact", None, 0, "包内发布：examples/demo-case/output/bilingual.md",
      "示例双语对照，段号 P001–P005，每段可指回原文；明确标注为示例，不是正式案例结果。"),
 ]

@@ -41,7 +41,7 @@
       "explanation": "src/arm_validate.py validates against the three schemas vendored under schemas/, so the check runs offline and a reviewer can re-execute it without network access."
     },
     {
-      "target": "demo-case",
+      "target": "demo-bilingual-output",
       "metric": "exact_match",
       "actual_value": "5 segments, status=success, 0 audit errors, source.path = examples/demo-case/input/case.md",
       "reference_value": "example output must be complete, labelled as example, and portable",

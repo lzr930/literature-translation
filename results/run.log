@@ -3,6 +3,8 @@ root=C:\Users\lizongrui\Documents\deepseek-harness\default-workspace\deliverable
 SKILL.md                                     ok
 README.md                                    ok
 CHANGELOG.md                                 ok
+TRACE.md                                     ok
+Dockerfile                                   ok
 GITHUB_URL.txt                               ok
 requirements.txt                             ok
 arm_manifest.json                            ok
@@ -124,4 +126,4 @@ running arm schema ...
   ARM SCHEMA RESULT: PASS
 arm schema exit code: 0
 RESULT: PASS
-manifest: results/skill_manifest.json (84 files, 465039 bytes; install 35 files, 196492 bytes)
+manifest: results/skill_manifest.json (86 files, 467444 bytes; install 35 files, 196746 bytes)

@@ -24,6 +24,8 @@ REQUIRED = [
     "SKILL.md",
     "README.md",
     "CHANGELOG.md",
+    "TRACE.md",
+    "Dockerfile",
     "GITHUB_URL.txt",
     "requirements.txt",
     "arm_manifest.json",

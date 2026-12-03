@@ -10,16 +10,24 @@
       "bytes": 2178
     },
     {
+      "path": "Dockerfile",
+      "bytes": 413
+    },
+    {
       "path": "GITHUB_URL.txt",
       "bytes": 58
     },
     {
       "path": "README.md",
-      "bytes": 9503
+      "bytes": 9757
     },
     {
       "path": "SKILL.md",
       "bytes": 9303
+    },
+    {
+      "path": "TRACE.md",
+      "bytes": 1257
     },
     {
       "path": "arm_manifest.json",
@@ -27,7 +35,7 @@
     },
     {
       "path": "characterization.json",
-      "bytes": 6919
+      "bytes": 6932
     },
     {
       "path": "requirements.txt",
@@ -167,7 +175,7 @@
     },
     {
       "path": "skills/README.md",
-      "bytes": 9503
+      "bytes": 9757
     },
     {
       "path": "skills/SKILL.md",
@@ -319,11 +327,11 @@
     },
     {
       "path": "src/reproduce.py",
-      "bytes": 6976
+      "bytes": 7010
     },
     {
       "path": "src/write_trace.py",
-      "bytes": 6844
+      "bytes": 7024
     },
     {
       "path": "tests/fixtures/case-a.md",
@@ -343,13 +351,13 @@
     }
   ],
   "counts": {
-    "files": 84,
+    "files": 86,
     "references": 7,
     "scripts": 9,
     "tests": 4,
     "install_files": 35,
-    "install_bytes": 196492,
-    "bytes": 465039
+    "install_bytes": 196746,
+    "bytes": 467444
   },
   "validation": {
     "command": "python3 src/reproduce.py",

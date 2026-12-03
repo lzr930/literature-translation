@@ -17,6 +17,9 @@ SKILL.md                          # 入口：触发条件、7 步流程、result
 CHANGELOG.md                      # 版本变更
 README.md                         # 本文件
 GITHUB_URL.txt                    # 公开仓库地址
+TRACE.md                          # trace 的读法与 cost_usd 为何留空
+Dockerfile                        # 容器内复跑：CMD ["python3", "src/reproduce.py"]
+requirements.txt                  # 空依赖（只写可选 PDF 提取器的说明）
 
 references/
   workflow.md                     # 完整流程、批大小估算、失败重试、并行与预算
