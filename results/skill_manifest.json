@@ -19,7 +19,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 9757
+      "bytes": 10083
     },
     {
       "path": "SKILL.md",
@@ -179,7 +179,7 @@
     },
     {
       "path": "skills/README.md",
-      "bytes": 9757
+      "bytes": 10083
     },
     {
       "path": "skills/SKILL.md",
@@ -200,10 +200,6 @@
     {
       "path": "skills/examples/demo-case/input/case.md",
       "bytes": 1034
-    },
-    {
-      "path": "skills/examples/demo-case/output/alignment.tsv",
-      "bytes": 1976
     },
     {
       "path": "skills/examples/demo-case/output/bilingual.md",
@@ -319,7 +315,7 @@
     },
     {
       "path": "src/build_install.py",
-      "bytes": 2572
+      "bytes": 2952
     },
     {
       "path": "src/format_check.py",
@@ -355,13 +351,13 @@
     }
   ],
   "counts": {
-    "files": 87,
+    "files": 86,
     "references": 7,
     "scripts": 9,
     "tests": 4,
-    "install_files": 36,
-    "install_bytes": 198297,
-    "bytes": 470506
+    "install_files": 35,
+    "install_bytes": 196647,
+    "bytes": 469562
   },
   "validation": {
     "command": "python3 src/reproduce.py",

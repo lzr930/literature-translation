@@ -144,7 +144,13 @@ python3 scripts/assemble.py --source work/source.json --applied work/applied.jso
 - **警告类检查需人工判断**：`LENGTH_RATIO`、`SENTENCE_PARITY`、`ACRONYMS` 只提示，不阻断。
 - **跨页断表**：断行位置在 `notes` 标注，脚本只能校验行列数，无法判断语义是否被切断。
 
-## 6. 维护信息
+## 6. 打包限制
+
+`skills/` 是提交给评测的安装副本，只放文本资源（`.md .txt .json .jsonl .py .yaml`）。
+`.tsv` / `.csv` 会被资源校验器判为 `unsupported Skill resource`，因此示例的 `alignment.tsv`
+不进安装副本；它在运行时写入 `/app/output/`，与静态资源分开保留。
+
+## 7. 维护信息
 
 - 版本：`1.0.0`，改动见 `CHANGELOG.md`。
 - 术语表：改 `assets/glossary-seed.json` 增补学科词条，不要改 `id` 编号规则；案例内的临时术语改 `work/glossary.json`。

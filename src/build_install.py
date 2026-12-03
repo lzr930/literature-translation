@@ -24,6 +24,10 @@ INCLUDE_FILES = ["SKILL.md", "README.md", "CHANGELOG.md", "GITHUB_URL.txt"]
 INCLUDE_DIRS = ["references", "scripts", "assets", "examples", "tests"]
 SKIP = {"__pycache__", ".pytest_cache"}
 SKIP_SUFFIX = (".pyc", ".pyo")
+# The weekly-skill resource validator accepts text resources only: table files such as
+# .tsv/.csv come back as "unsupported Skill resource". Runtime deliverables are written
+# to /app/output independently, so the install copy ships the JSON/JSONL form instead.
+INSTALL_SKIP_SUFFIX = (".tsv", ".csv", ".xlsx", ".xls", ".png", ".jpg", ".pdf")
 
 
 def copy_tree(rel_dir):
@@ -36,7 +40,7 @@ def copy_tree(rel_dir):
         target = dst_root if rel == "." else os.path.join(dst_root, rel)
         os.makedirs(target, exist_ok=True)
         for name in sorted(filenames):
-            if name.endswith(SKIP_SUFFIX):
+            if name.endswith(SKIP_SUFFIX) or name.endswith(INSTALL_SKIP_SUFFIX):
                 continue
             shutil.copy2(os.path.join(dirpath, name), os.path.join(target, name))
             count += 1

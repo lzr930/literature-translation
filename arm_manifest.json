@@ -37,21 +37,21 @@
         "path": "results/run.log",
         "type": "log",
         "format": "txt",
-        "checksum_sha256": "34724e008202ddeb1f8ff73c9b9c075d83b480a19d5dc1bea1470800a2b176d3"
+        "checksum_sha256": "839172f290e404b47bb0ac03aa228f5b550473db0856d802780697594769fa7a"
       },
       {
         "id": "format-report",
         "path": "results/format-check.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "b5d7b4109df743e1287d77c410ee03ac10967abc1b2fbbb68e2f1c098f306d9b"
+        "checksum_sha256": "cffc31af485ee560ce739dde12ab9acd2074ba08f417e610a5a33f6d106f43ad"
       },
       {
         "id": "skill-manifest",
         "path": "results/skill_manifest.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "c60b1418b42f22a811ae1f8939c356f01249759a7d56582ff0353b390aa2abd5"
+        "checksum_sha256": "4501b1f9baba5f1c7a7b5f51a991fb36f76dd7f2d6d660653f92f5070fa4b2e3"
       },
       {
         "id": "arm-validation",
